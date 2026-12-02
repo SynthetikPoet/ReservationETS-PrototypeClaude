@@ -54,7 +54,7 @@ export function FilterBar({ selection, defaultTeamSize, maxTeamSize, onChange }:
 
     return (
         <section aria-labelledby="filters-title" className="flex flex-col gap-2">
-            <h2 id="filters-title" className="text-sm font-semibold text-muted">
+            <h2 id="filters-title" className="text-base font-medium text-ink-soft">
                 Je cherche une salle pour travailler…
             </h2>
             <div className="flex flex-wrap items-center gap-2">
@@ -67,10 +67,10 @@ export function FilterBar({ selection, defaultTeamSize, maxTeamSize, onChange }:
                             type="button"
                             aria-pressed={isOn}
                             onClick={() => onChange({ ...selection, [id]: !isOn })}
-                            className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 font-medium ${
+                            className={`inline-flex min-h-11 items-center gap-2 rounded-full border-[1.5px] px-4 font-medium ${
                                 isOn
-                                    ? "border-action bg-action text-white"
-                                    : "border-line bg-surface text-ink hover:border-action"
+                                    ? "border-ink bg-ink text-paper"
+                                    : "border-ink bg-surface text-ink hover:bg-route-soft"
                             }`}
                         >
                             <Icon aria-hidden="true" className="size-4" />
@@ -83,7 +83,7 @@ export function FilterBar({ selection, defaultTeamSize, maxTeamSize, onChange }:
                     <button
                         type="button"
                         onClick={() => onChange(emptySelection(defaultTeamSize))}
-                        className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-sm font-medium text-action underline-offset-4 hover:underline"
+                        className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-sm font-medium text-route underline-offset-4 hover:underline"
                     >
                         <X aria-hidden="true" className="size-4" />
                         Effacer
@@ -92,7 +92,7 @@ export function FilterBar({ selection, defaultTeamSize, maxTeamSize, onChange }:
             </div>
 
             {selection.team && (
-                <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
+                <div className="flex flex-wrap items-center gap-3 rounded-[2px] border-[1.5px] border-ink bg-surface px-3 py-2">
                     <span id="team-size-label" className="font-medium">
                         Taille de l&apos;équipe (personnes)
                     </span>
@@ -102,13 +102,13 @@ export function FilterBar({ selection, defaultTeamSize, maxTeamSize, onChange }:
                             aria-label="Une personne de moins"
                             disabled={selection.teamSize <= MIN_TEAM_SIZE}
                             onClick={() => setTeamSize(selection.teamSize - 1)}
-                            className="inline-flex size-11 items-center justify-center rounded-lg border border-line hover:border-action disabled:opacity-40"
+                            className="inline-flex size-11 items-center justify-center rounded-[2px] border-[1.5px] border-ink hover:bg-route-soft disabled:opacity-40"
                         >
                             <Minus aria-hidden="true" className="size-4" />
                         </button>
                         <output
                             aria-live="polite"
-                            className="w-10 text-center text-2xl font-extrabold [font-stretch:75%]"
+                            className="w-10 text-center font-display text-[28px] leading-none font-bold"
                         >
                             {selection.teamSize}
                         </output>
@@ -117,7 +117,7 @@ export function FilterBar({ selection, defaultTeamSize, maxTeamSize, onChange }:
                             aria-label="Une personne de plus"
                             disabled={selection.teamSize >= maxTeamSize}
                             onClick={() => setTeamSize(selection.teamSize + 1)}
-                            className="inline-flex size-11 items-center justify-center rounded-lg border border-line hover:border-action disabled:opacity-40"
+                            className="inline-flex size-11 items-center justify-center rounded-[2px] border-[1.5px] border-ink hover:bg-route-soft disabled:opacity-40"
                         >
                             <Plus aria-hidden="true" className="size-4" />
                         </button>
@@ -126,7 +126,7 @@ export function FilterBar({ selection, defaultTeamSize, maxTeamSize, onChange }:
             )}
 
             {descriptions.length > 0 && (
-                <p className="text-sm text-muted" aria-live="polite">
+                <p className="text-sm text-ink-soft" aria-live="polite">
                     Salles libres maintenant avec : {descriptions.join(", ").toLowerCase()}.
                 </p>
             )}

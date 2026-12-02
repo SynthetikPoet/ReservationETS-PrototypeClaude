@@ -3,7 +3,7 @@ package ca.etsmtl.reservationets.ui.floor
 import ca.etsmtl.reservationets.R
 import ca.etsmtl.reservationets.data.AppContainer
 import ca.etsmtl.reservationets.ui.common.AlertCard
-import ca.etsmtl.reservationets.ui.common.CrowdingIndicator
+import ca.etsmtl.reservationets.ui.common.CrowdingBadge
 import ca.etsmtl.reservationets.ui.common.EmptyMessage
 import ca.etsmtl.reservationets.ui.common.FloorPlan
 import ca.etsmtl.reservationets.ui.common.FloorPlanLegend
@@ -12,8 +12,10 @@ import ca.etsmtl.reservationets.ui.common.RoomRow
 import ca.etsmtl.reservationets.ui.common.SCREEN_PADDING
 import ca.etsmtl.reservationets.ui.common.ScreenScaffold
 import ca.etsmtl.reservationets.ui.common.SectionTitle
+import ca.etsmtl.reservationets.ui.common.SeatMeter
 import ca.etsmtl.reservationets.ui.common.UpdateBar
 import ca.etsmtl.reservationets.ui.common.WIDE_LAYOUT_MIN_WIDTH
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -69,14 +71,14 @@ fun FloorScreen(
         }
 
         val planSection: @Composable () -> Unit = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 SectionTitle(stringResource(R.string.plan_title))
                 FloorPlan(floor, state.rooms, state.snapshot.campus.rules, onRoomClick = onOpenRoom)
                 FloorPlanLegend()
                 Text(
                         text = stringResource(R.string.plan_hint),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        color = ReservationEtsTheme.extended.inkSoft)
             }
         }
         val listSection: @Composable () -> Unit = {
@@ -104,7 +106,8 @@ fun FloorScreen(
                         .widthIn(max = MAX_CONTENT_WIDTH)
                         .verticalScroll(rememberScrollState())
                         .padding(SCREEN_PADDING)) {
-                CrowdingIndicator(summary.crowding)
+                CrowdingBadge(summary.crowding)
+                SeatMeter(summary.crowding.ratio, summary.crowding.level, pipHeight = 14.dp)
                 UpdateBar(state.snapshot, onRefresh = viewModel::refresh)
                 for (alert in summary.activeAlerts) {
                     AlertCard(alert, state.snapshot, onClick = null)

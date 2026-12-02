@@ -8,16 +8,23 @@ import ca.etsmtl.reservationets.domain.model.Floor
 import ca.etsmtl.reservationets.domain.time.TimeText
 import ca.etsmtl.reservationets.ui.common.AlertCard
 import ca.etsmtl.reservationets.ui.common.AlertPill
-import ca.etsmtl.reservationets.ui.common.CrowdingBar
-import ca.etsmtl.reservationets.ui.common.CrowdingIndicator
 import ca.etsmtl.reservationets.ui.common.EmptyMessage
-import ca.etsmtl.reservationets.ui.common.MAX_CONTENT_WIDTH
+import ca.etsmtl.reservationets.ui.common.CrowdingBadge
+import ca.etsmtl.reservationets.ui.common.InkPanel
+import ca.etsmtl.reservationets.ui.common.MIN_TOUCH_TARGET
+import ca.etsmtl.reservationets.ui.common.SeatMeter
+import ca.etsmtl.reservationets.ui.theme.OutlineWidth
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
+import ca.etsmtl.reservationets.ui.theme.TileShape
 import ca.etsmtl.reservationets.ui.common.SCREEN_PADDING
 import ca.etsmtl.reservationets.ui.common.ScreenScaffold
 import ca.etsmtl.reservationets.ui.common.SectionTitle
 import ca.etsmtl.reservationets.ui.common.UpdateBar
 import ca.etsmtl.reservationets.ui.common.noiseLabel
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,16 +32,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.Card
-import androidx.compose.material3.ElevatedCard
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -42,6 +47,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
@@ -49,11 +55,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-/** Smallest width of a floor card. */
-private val FLOOR_CARD_MIN_WIDTH = 300.dp
+/** The building screen is a single readable column, even on a tablet. */
+private val BUILDING_MAX_WIDTH = 720.dp
 
 /**
- * Shows a building: its crowding, hours, entrance, alerts and one card per floor.
+ * Shows a building: its crowding, hours, entrance, alerts and one row per floor.
  * @param container The repositories.
  * @param buildingId The building.
  * @param onBack Goes back.
@@ -86,32 +92,35 @@ fun BuildingScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(padding)) {
-            LazyVerticalGrid(
-                    columns = GridCells.Adaptive(FLOOR_CARD_MIN_WIDTH),
+            LazyColumn(
                     contentPadding = PaddingValues(SCREEN_PADDING),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
-                    modifier = Modifier.widthIn(max = MAX_CONTENT_WIDTH)) {
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    BuildingHeader(building, summary, state.hasFilters)
+                    modifier = Modifier.widthIn(max = BUILDING_MAX_WIDTH)) {
+                item { BuildingHeader(building, summary, state.hasFilters) }
+                item { UpdateBar(state.snapshot, onRefresh = viewModel::refresh) }
+                items(summary.activeAlerts) { alert ->
+                    val floor = alert.floor
+                    AlertCard(
+                            alert = alert,
+                            snapshot = state.snapshot,
+                            onClick = if (floor != null) ({ onOpenFloor(building.id, floor) }) else null)
                 }
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    UpdateBar(state.snapshot, onRefresh = viewModel::refresh)
-                }
-                for (alert in summary.activeAlerts) {
-                    item(span = { GridItemSpan(maxLineSpan) }) {
-                        val floor = alert.floor
-                        AlertCard(
-                                alert = alert,
-                                snapshot = state.snapshot,
-                                onClick = if (floor != null) ({ onOpenFloor(building.id, floor) }) else null)
+                item { SectionTitle(stringResource(R.string.floors_title)) }
+                // the floors are stacked like a section drawing of the building: one outline, one row per floor
+                item {
+                    Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(TileShape)
+                                .background(MaterialTheme.colorScheme.surface)
+                                .border(OutlineWidth, ReservationEtsTheme.extended.ink, TileShape)) {
+                        state.floors.forEachIndexed { index, (floor, floorSummary) ->
+                            if (index > 0) {
+                                HorizontalDivider(thickness = OutlineWidth, color = ReservationEtsTheme.extended.ink)
+                            }
+                            FloorRow(floor, floorSummary, state.hasFilters) { onOpenFloor(building.id, floor.floor) }
+                        }
                     }
-                }
-                item(span = { GridItemSpan(maxLineSpan) }) {
-                    SectionTitle(stringResource(R.string.floors_title))
-                }
-                items(state.floors, key = { it.first.floor }) { (floor, floorSummary) ->
-                    FloorCard(floor, floorSummary, state.hasFilters) { onOpenFloor(building.id, floor.floor) }
                 }
             }
         }
@@ -120,52 +129,54 @@ fun BuildingScreen(
 
 @Composable
 private fun BuildingHeader(building: Building, summary: AreaSummary, hasFilters: Boolean) {
-    Card(Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(SCREEN_PADDING), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            CrowdingIndicator(summary.crowding)
-            CrowdingBar(summary.crowding)
-            Text(roomCountText(summary, hasFilters), style = MaterialTheme.typography.bodyLarge)
-            Text(
-                    text = stringResource(R.string.open_hours, TimeText.clock(building.open), TimeText.clock(building.close)),
-                    style = MaterialTheme.typography.bodyMedium)
-            Text(
-                    text = stringResource(R.string.entrance_label, building.entrance),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
+    val tokens = ReservationEtsTheme.extended
+    InkPanel {
+        CrowdingBadge(summary.crowding)
+        SeatMeter(summary.crowding.ratio, summary.crowding.level, pipHeight = 18.dp)
+        Text(
+                text = roomCountText(summary, hasFilters),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(top = 4.dp))
+        Text(
+                text = stringResource(R.string.open_hours, TimeText.clock(building.open), TimeText.clock(building.close)),
+                style = MaterialTheme.typography.bodyMedium)
+        Text(
+                text = stringResource(R.string.entrance_label, building.entrance),
+                style = MaterialTheme.typography.bodyMedium,
+                color = tokens.inkSoft)
     }
 }
 
 @Composable
-private fun FloorCard(floor: Floor, summary: AreaSummary, hasFilters: Boolean, onClick: () -> Unit) {
-    ElevatedCard(
-            onClick = onClick,
+private fun FloorRow(floor: Floor, summary: AreaSummary, hasFilters: Boolean, onClick: () -> Unit) {
+    Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxWidth()
+                .heightIn(min = MIN_TOUCH_TARGET)
+                .clickable(onClick = onClick)
+                .padding(SCREEN_PADDING)
                 .semantics(mergeDescendants = true) {}) {
-        Column(Modifier.padding(SCREEN_PADDING), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(floor.label, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Text(floor.label, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
                 AlertPill(summary.activeAlerts)
             }
-            CrowdingIndicator(summary.crowding)
-            CrowdingBar(summary.crowding)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(roomCountText(summary, hasFilters), style = MaterialTheme.typography.bodyLarge)
-                    val quietest = summary.quietestMatchingRoom
-                    Text(
-                            text = if (quietest == null) {
-                                stringResource(R.string.floor_no_free)
-                            } else {
-                                stringResource(R.string.floor_quietest, quietest.room.id, noiseLabel(quietest.noiseLevel))
-                            },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-            }
+            SeatMeter(summary.crowding.ratio, summary.crowding.level, pipHeight = 12.dp)
+            CrowdingBadge(summary.crowding)
+            Text(roomCountText(summary, hasFilters), style = MaterialTheme.typography.bodyLarge)
+            val quietest = summary.quietestMatchingRoom
+            Text(
+                    text = if (quietest == null) {
+                        stringResource(R.string.floor_no_free)
+                    } else {
+                        stringResource(R.string.floor_quietest, quietest.room.id, noiseLabel(quietest.noiseLevel))
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = ReservationEtsTheme.extended.inkSoft)
         }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
     }
 }
 

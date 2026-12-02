@@ -1,57 +1,153 @@
 @import "tailwindcss";
 
 /*
- * Responsibility: design tokens and the few global rules of the app.
- * Status colors follow Index Santé (green / yellow / red); each is paired with a shape and a label
- * in the components, so color is never the only signal.
+ * Responsibility: design tokens (shared/DESIGN.md) and the few global rules of the app.
+ * Tokens are CSS variables with a light and a dark value; the theme toggle sets `data-theme` on <html>
+ * ("light" or "dark"), otherwise `prefers-color-scheme` decides. Crowding colors are always paired with
+ * a shape and a label in the components, so color is never the only signal.
  */
-@theme {
-    --color-paper: #f2f4f3;
-    --color-surface: #ffffff;
-    --color-ink: #1d2b36;
-    --color-muted: #56656f;
-    --color-line: #d5dcda;
-    --color-action: #1f4fa3;
-    --color-action-strong: #163b7c;
-    --color-action-soft: #e3ebf8;
+:root {
+    --paper: #eef1f4;
+    --surface: #ffffff;
+    --ink: #12202e;
+    --ink-soft: #52606f;
+    --rule: #cbd3dc;
+    --brand: #c8102e;
+    --route: #1d5fd1;
+    --calm: #1f8a4c;
+    --busy: #f2b705;
+    --busy-text: #12202e; /* text and glyph on `busy` */
+    --full: #d92d20;
+    color-scheme: light;
+}
 
-    --color-calm: #1b7a4b;
-    --color-calm-soft: #dcf1e4;
-    --color-moderate: #8c5d00;
-    --color-moderate-mark: #d99a1a;
-    --color-moderate-soft: #fbefd2;
-    --color-full: #b8322a;
-    --color-full-soft: #f8e0dc;
-    --color-closed: #6b7780;
-    --color-closed-soft: #e7eaeb;
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --paper: #0e1621;
+        --surface: #162232;
+        --ink: #e8eef5;
+        --ink-soft: #9fb0c2;
+        --rule: #2a3a4e;
+        --brand: #ff4d63;
+        --route: #6fa0ff;
+        --calm: #3dd27a;
+        --busy: #ffd23f;
+        --busy-text: #0e1621;
+        --full: #ff6b5e;
+        color-scheme: dark;
+    }
+}
 
-    --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+:root[data-theme="dark"] {
+    --paper: #0e1621;
+    --surface: #162232;
+    --ink: #e8eef5;
+    --ink-soft: #9fb0c2;
+    --rule: #2a3a4e;
+    --brand: #ff4d63;
+    --route: #6fa0ff;
+    --calm: #3dd27a;
+    --busy: #ffd23f;
+    --busy-text: #0e1621;
+    --full: #ff6b5e;
+    color-scheme: dark;
+}
+
+/* the app bar is always a dark band, in both themes: it pins the light-theme ink/paper values */
+.app-bar {
+    --ink: #12202e;
+    --paper: #eef1f4;
+    --surface: #ffffff;
+    --brand: #ff4d63;
+    --busy: #f2b705;
+    --busy-text: #12202e;
+    --calm: #3dd27a;
+    color: var(--paper);
+}
+
+@theme inline {
+    --color-paper: var(--paper);
+    --color-surface: var(--surface);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-rule: var(--rule);
+    --color-brand: var(--brand);
+    --color-route: var(--route);
+    --color-calm: var(--calm);
+    --color-busy: var(--busy);
+    --color-busy-text: var(--busy-text);
+    --color-full: var(--full);
+
+    /* soft tints of the crowding colors, for backgrounds behind ink text */
+    --color-calm-soft: color-mix(in srgb, var(--calm) 16%, var(--surface));
+    --color-busy-soft: color-mix(in srgb, var(--busy) 22%, var(--surface));
+    --color-full-soft: color-mix(in srgb, var(--full) 14%, var(--surface));
+    --color-route-soft: color-mix(in srgb, var(--route) 12%, var(--surface));
+
+    /* legacy names, kept so screens not yet redesigned still render with the new palette */
+    --color-muted: var(--ink-soft);
+    --color-line: var(--rule);
+    --color-action: var(--route);
+    --color-action-strong: var(--route);
+    --color-action-soft: color-mix(in srgb, var(--route) 12%, var(--surface));
+    --color-moderate: var(--ink);
+    --color-moderate-mark: var(--busy);
+    --color-moderate-soft: color-mix(in srgb, var(--busy) 22%, var(--surface));
+    --color-closed: var(--ink-soft);
+    --color-closed-soft: color-mix(in srgb, var(--ink-soft) 14%, var(--surface));
+
+    --font-display: var(--font-barlow-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+    --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+
+    --radius-tile: 2px;
 }
 
 html {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--paper);
+    color: var(--ink);
     -webkit-text-size-adjust: 100%;
 }
 
 body {
     font-family: var(--font-sans);
-    font-feature-settings: "tnum" 1;
+    font-size: 16px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2 {
+    font-family: var(--font-display);
+    line-height: 1.05;
 }
 
 :focus-visible {
-    outline: 3px solid var(--color-action);
+    outline: 2px solid var(--route);
     outline-offset: 2px;
-    border-radius: 6px;
 }
 
-/* the floor plan's hatch pattern for rooms closed by an alert */
+/* diagonal hatching: a class in progress, or a room closed by an alert */
 .hatch {
     background-image: repeating-linear-gradient(
         -45deg,
-        transparent 0 6px,
-        color-mix(in srgb, var(--color-moderate-mark) 35%, transparent) 6px 9px
+        transparent 0 5px,
+        color-mix(in srgb, var(--ink) 35%, transparent) 5px 6.5px
     );
+}
+
+/* the seat meter fills once, left to right (about 600 ms in total) */
+@keyframes pip-fill {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.pip-fill {
+    transform-origin: left center;
+    animation: pip-fill 60ms ease-out both;
 }
 
 @keyframes route-dash {
@@ -81,7 +177,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .route-line,
-    .live-dot {
+    .live-dot,
+    .pip-fill {
         animation: none;
     }
 }

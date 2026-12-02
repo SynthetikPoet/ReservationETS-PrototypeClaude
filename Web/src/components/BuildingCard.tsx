@@ -1,14 +1,16 @@
 /**
- * Responsibility: one building on the home screen: crowding (shape + label + % + meter), free rooms
- * and active alerts.
+ * Responsibility: one building tile on the home screen: huge letter, crowding bar and seat meter,
+ * free rooms and active alerts.
  * @module
  */
 
 import { TriangleAlert } from "lucide-react";
 import Link from "next/link";
 
-import { CrowdingMeter, CrowdingPill } from "@/components/CrowdingIndicator";
 import { buildingHref } from "@/components/crumbs";
+import { CrowdingBadge } from "@/components/ui/CrowdingBadge";
+import { SeatMeter } from "@/components/ui/SeatMeter";
+import { CROWDING_LABELS, type CrowdingLevel } from "@/domain/crowding";
 import type { PlaceSummary } from "@/domain/summary";
 import { formatClock, parseTime } from "@/domain/time";
 import type { Building } from "@/domain/types";
@@ -26,6 +28,12 @@ export function freeRoomsText(count: number, isFiltered: boolean): string {
     return `${count} ${noun} ${count > 1 ? "libres" : "libre"}`;
 }
 
+const LEVEL_BAR: Readonly<Record<CrowdingLevel, string>> = {
+    calm: "bg-calm",
+    moderate: "bg-busy",
+    full: "bg-full",
+};
+
 /** Props of the card. `summary` is null while the live data loads. */
 interface BuildingCardProps {
     building: Building;
@@ -34,28 +42,37 @@ interface BuildingCardProps {
 }
 
 /**
- * Shows a building card.
+ * Shows a building tile.
  * @param props See BuildingCardProps.
- * @returns The card, a link to the building.
+ * @returns The tile, a link to the building.
  */
 export function BuildingCard({ building, summary, isFiltered }: BuildingCardProps) {
+    const freeCount = summary?.freeRooms.length ?? 0;
+    const freeText = freeRoomsText(freeCount, isFiltered);
+    const freeSuffix = freeText.slice(String(freeCount).length);
     return (
         <Link
             href={buildingHref(building)}
-            className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-surface p-4 hover:border-action"
+            className="group relative flex h-full flex-col gap-3 overflow-hidden rounded-[2px] border-[1.5px] border-ink bg-surface py-4 pr-4 pl-6 hover:bg-route-soft"
         >
-            <span className="flex items-start gap-3">
+            <span
+                aria-hidden="true"
+                className={`absolute inset-y-0 left-0 w-1.5 ${summary === null ? "bg-rule" : LEVEL_BAR[summary.crowding.level]}`}
+            />
+            <span className="flex items-start gap-4">
                 <span
                     aria-hidden="true"
-                    className="flex h-14 min-w-14 items-center justify-center rounded-lg bg-ink px-2 text-4xl leading-none font-black text-white [font-stretch:75%]"
+                    className={`min-w-14 font-display leading-[1.05] font-bold text-ink ${
+                        building.shortName.length > 1 ? "text-[44px]" : "text-[72px]"
+                    }`}
                 >
                     {building.shortName}
                 </span>
-                <span className="min-w-0 flex-1">
-                    <span className="block text-lg leading-tight font-bold group-hover:text-action">
+                <span className="min-w-0 flex-1 pt-1">
+                    <span className="block text-xl leading-tight font-semibold group-hover:text-route">
                         {building.name}
                     </span>
-                    <span className="block text-sm text-muted">
+                    <span className="block text-sm text-ink-soft">
                         {building.floors.length} étages, ouvert de{" "}
                         <span className="whitespace-nowrap">
                             {formatClock(parseTime(building.open))} à {formatClock(parseTime(building.close))}
@@ -65,21 +82,24 @@ export function BuildingCard({ building, summary, isFiltered }: BuildingCardProp
             </span>
 
             {summary === null ? (
-                <span className="block h-16 animate-pulse rounded-lg bg-paper" aria-label="Chargement" />
+                <span className="block h-16 animate-pulse bg-paper" aria-label="Chargement" />
             ) : (
                 <>
-                    <span className="flex flex-wrap items-center justify-between gap-2">
-                        <CrowdingPill crowding={summary.crowding} />
-                        <span
-                            className={`text-base font-bold ${summary.freeRooms.length === 0 ? "text-full" : "text-ink"}`}
-                        >
-                            {freeRoomsText(summary.freeRooms.length, isFiltered)}
+                    <span className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
+                        <span className={freeCount === 0 ? "text-full" : "text-ink"}>
+                            <span className="font-display text-[44px] leading-none font-bold">{freeCount}</span>
+                            <span className="text-base font-semibold">{freeSuffix}</span>
                         </span>
+                        <CrowdingBadge level={summary.crowding.level} ratio={summary.crowding.ratio} />
                     </span>
-                    <CrowdingMeter crowding={summary.crowding} />
+                    <SeatMeter
+                        ratio={summary.crowding.ratio}
+                        level={summary.crowding.level}
+                        label={`Achalandage ${Math.round(summary.crowding.ratio * 100)} %, ${CROWDING_LABELS[summary.crowding.level]}`}
+                    />
                     {summary.activeAlerts.length > 0 && (
-                        <span className="flex items-start gap-2 rounded-lg bg-moderate-soft px-2.5 py-2 text-sm text-ink">
-                            <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-moderate" />
+                        <span className="flex items-start gap-2 border-[1.5px] border-ink bg-busy-soft px-2.5 py-2 text-sm text-ink">
+                            <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
                             <span>
                                 <span className="font-semibold">Alerte : </span>
                                 {summary.activeAlerts.map((alert) => alert.title).join(", ")}

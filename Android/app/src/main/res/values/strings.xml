@@ -22,6 +22,7 @@
     <string name="crowding_calm">Calme</string>
     <string name="crowding_moderate">Moyen</string>
     <string name="crowding_full">Plein</string>
+    <string name="seat_meter_description">Occupation : %1$d pour cent</string>
     <string name="crowding_percent">%1$d %%</string>
     <string name="crowding_description">Achalandage %1$s, %2$d pour cent</string>
     <plurals name="free_rooms">

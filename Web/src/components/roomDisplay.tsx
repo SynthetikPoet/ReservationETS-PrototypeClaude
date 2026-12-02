@@ -25,48 +25,52 @@ export interface RoomDisplay {
     planStroke: string;
 }
 
+/*
+ * Plan fills use the token colors with an opacity so they follow the light and dark themes. Classes
+ * and alerts use the hatching patterns declared in FloorPlan.
+ */
 const DISPLAYS: Readonly<Record<RoomDisplayState, Omit<RoomDisplay, "state">>> = {
     free: {
         label: "Libre",
         Icon: CircleCheck,
-        pill: "bg-calm-soft text-calm",
-        planFill: "fill-calm-soft",
-        planStroke: "stroke-calm",
+        pill: "border-calm bg-calm/15 text-ink",
+        planFill: "fill-calm/30",
+        planStroke: "stroke-ink",
     },
     short: {
         label: `Libre, moins de ${CAMPUS.rules.shortStayWarningMinutes} min`,
         Icon: Hourglass,
-        pill: "bg-moderate-soft text-moderate",
-        planFill: "fill-moderate-soft",
-        planStroke: "stroke-moderate-mark",
+        pill: "border-busy bg-busy/20 text-ink",
+        planFill: "fill-busy/40",
+        planStroke: "stroke-ink",
     },
     class: {
         label: "Cours en cours",
         Icon: BookOpen,
-        pill: "bg-closed-soft text-ink",
-        planFill: "fill-closed-soft",
-        planStroke: "stroke-closed",
+        pill: "border-ink-soft bg-rule/40 text-ink",
+        planFill: "fill-[url(#plan-hatch-class)]",
+        planStroke: "stroke-ink",
     },
     full: {
         label: "Complète",
         Icon: Users,
-        pill: "bg-full-soft text-full",
-        planFill: "fill-full-soft",
-        planStroke: "stroke-full",
+        pill: "border-full bg-full/15 text-ink",
+        planFill: "fill-full/35",
+        planStroke: "stroke-ink",
     },
     alert: {
         label: "Fermée (alerte)",
         Icon: TriangleAlert,
-        pill: "bg-moderate-soft text-moderate",
-        planFill: "fill-[url(#hatch)]",
-        planStroke: "stroke-moderate-mark",
+        pill: "border-busy bg-busy/20 text-ink",
+        planFill: "fill-[url(#plan-hatch-alert)]",
+        planStroke: "stroke-ink",
     },
     closed: {
         label: "Pavillon fermé",
         Icon: Lock,
-        pill: "bg-closed-soft text-ink",
-        planFill: "fill-closed-soft",
-        planStroke: "stroke-closed",
+        pill: "border-ink-soft bg-rule/40 text-ink",
+        planFill: "fill-rule/50",
+        planStroke: "stroke-ink",
     },
 };
 
@@ -92,7 +96,7 @@ export function RoomStatePill({ status }: { status: RoomStatus }) {
     const display = roomDisplay(status);
     return (
         <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold ${display.pill}`}
+            className={`inline-flex items-center gap-1.5 rounded-full border-[1.5px] px-2.5 py-1 text-sm font-semibold ${display.pill}`}
         >
             <display.Icon aria-hidden="true" className="size-4" />
             {display.label}

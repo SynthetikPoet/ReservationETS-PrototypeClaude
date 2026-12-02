@@ -4,39 +4,59 @@ import ca.etsmtl.reservationets.domain.CrowdingLevel
 import ca.etsmtl.reservationets.domain.model.AlertSeverity
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Typography
+import androidx.compose.material3.Shapes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 
 private val LocalStatusColors = staticCompositionLocalOf { LightStatusColors }
+private val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }
 
-// Material's defaults, with bolder titles so the building names and numbers stand out on a busy screen.
-private val AppTypography: Typography = Typography().let { base ->
-    base.copy(
-            titleLarge = base.titleLarge.copy(fontWeight = FontWeight.SemiBold),
-            titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-            headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.Bold),
-            headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.Bold))
-}
+/** Corner of tiles and plan elements (2 px in DESIGN.md is 4 dp here). Chips and the status badge use CircleShape. */
+val TileShape = RoundedCornerShape(4.dp)
+
+private val AppShapes = Shapes(
+        extraSmall = TileShape,
+        small = TileShape,
+        medium = TileShape,
+        large = TileShape,
+        extraLarge = TileShape)
+
+/** Weight of the ink outlines that give structure instead of shadows. */
+val OutlineWidth = 1.5.dp
 
 /**
- * Applies the app's light or dark theme, including the status palette.
+ * Applies the app's light or dark theme, including the extended tokens and the status palette.
  * @param isDark Whether to use the dark theme (follows the system by default).
  * @param content The themed content.
  */
 @Composable
 fun ReservationEtsTheme(isDark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val statusColors = if (isDark) DarkStatusColors else LightStatusColors
-    CompositionLocalProvider(LocalStatusColors provides statusColors) {
+    CompositionLocalProvider(
+            LocalStatusColors provides if (isDark) DarkStatusColors else LightStatusColors,
+            LocalExtendedColors provides if (isDark) DarkExtendedColors else LightExtendedColors) {
         MaterialTheme(
                 colorScheme = if (isDark) DarkColors else LightColors,
                 typography = AppTypography,
+                shapes = AppShapes,
                 content = content)
     }
+}
+
+/**
+ * Responsibility: access to the extended tokens, like MaterialTheme.colorScheme.
+ * Usage: `ReservationEtsTheme.extended.inkSoft`.
+ */
+object ReservationEtsTheme {
+    /** The extended tokens (ink, inkSoft, rule, brand, route, calm, busy, onBusy, full) of the current theme. */
+    val extended: ExtendedColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalExtendedColors.current
 }
 
 /**
@@ -65,7 +85,7 @@ object AppTheme {
     /**
      * Gets the colors of an alert severity.
      * @param severity The severity.
-     * @return Red for critical, yellow for warning, blue for information.
+     * @return Red for critical, yellow for warning, blue (route) for information.
      */
     @Composable
     @ReadOnlyComposable
@@ -73,8 +93,8 @@ object AppTheme {
         AlertSeverity.CRITICAL -> statusColors.full
         AlertSeverity.WARNING -> statusColors.moderate
         AlertSeverity.INFO -> StatusColor(
-                MaterialTheme.colorScheme.primary,
-                MaterialTheme.colorScheme.primaryContainer,
-                MaterialTheme.colorScheme.onPrimaryContainer)
+                ReservationEtsTheme.extended.route,
+                MaterialTheme.colorScheme.tertiaryContainer,
+                MaterialTheme.colorScheme.onTertiaryContainer)
     }
 }

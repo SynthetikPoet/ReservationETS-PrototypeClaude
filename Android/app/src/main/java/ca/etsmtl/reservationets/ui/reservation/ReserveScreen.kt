@@ -11,28 +11,31 @@ import ca.etsmtl.reservationets.ui.common.ScreenScaffold
 import ca.etsmtl.reservationets.ui.common.SectionTitle
 import ca.etsmtl.reservationets.ui.common.Stepper
 import ca.etsmtl.reservationets.ui.common.freeUntilText
-import ca.etsmtl.reservationets.ui.theme.AppTheme
+import ca.etsmtl.reservationets.ui.theme.OutlineWidth
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
+import ca.etsmtl.reservationets.ui.theme.TileShape
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -43,6 +46,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -104,12 +108,15 @@ fun ReserveScreen(
                         .widthIn(max = FORM_MAX_WIDTH)
                         .verticalScroll(rememberScrollState())
                         .padding(SCREEN_PADDING)) {
-                Text(
-                        text = listOfNotNull(room.room.kindLabel, state.building?.name, state.floor?.label).joinToString(" · "),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                freeUntilText(room, state.snapshot.now)?.let {
-                    Text(it, style = MaterialTheme.typography.titleMedium)
+                Column {
+                    Text(room.room.id, style = MaterialTheme.typography.headlineLarge)
+                    Text(
+                            text = listOfNotNull(room.room.kindLabel, state.building?.name, state.floor?.label).joinToString(", "),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = ReservationEtsTheme.extended.inkSoft)
+                    freeUntilText(room, state.snapshot.now)?.let {
+                        Text(it, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 4.dp))
+                    }
                 }
 
                 val limits = state.snapshot.campus.rules.reservation
@@ -124,9 +131,11 @@ fun ReserveScreen(
                 }
                 if (blockedMessage != null) {
                     InfoCard(blockedMessage)
-                    OutlinedButton(onClick = onItinerary, modifier = Modifier.heightIn(min = MIN_TOUCH_TARGET)) {
-                        Icon(Icons.Filled.Place, contentDescription = null)
-                        Text(stringResource(R.string.action_itinerary), Modifier.padding(start = 8.dp))
+                    OutlinedButton(
+                            onClick = onItinerary,
+                            border = BorderStroke(OutlineWidth, ReservationEtsTheme.extended.ink),
+                            modifier = Modifier.heightIn(min = MIN_TOUCH_TARGET)) {
+                        Text(stringResource(R.string.action_itinerary))
                     }
                     return@Column
                 }
@@ -202,7 +211,7 @@ private fun DurationSection(state: ReserveUiState, onSelect: (Int) -> Unit) {
                             TimeText.duration(limits.maxMinutes.toLong()),
                             TimeText.clock(freeUntil)),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    color = ReservationEtsTheme.extended.inkSoft)
         }
     }
 }
@@ -223,22 +232,30 @@ private fun PeopleSection(state: ReserveUiState, onSelect: (Int) -> Unit) {
         Text(
                 text = stringResource(R.string.reserve_people_range, room.capacityMin, room.capacityMax),
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
+                color = ReservationEtsTheme.extended.inkSoft)
     }
 }
 
 @Composable
 private fun OverlapWarning(overlap: Reservation) {
-    val colors = AppTheme.statusColors.moderate
+    val tokens = ReservationEtsTheme.extended
     val range = stringResource(R.string.schedule_time_range, TimeText.clock(overlap.start), TimeText.clock(overlap.end))
-    Card(
-            colors = CardDefaults.cardColors(containerColor = colors.container, contentColor = colors.onContainer),
-            modifier = Modifier
+    // a yellow band on the left, like the crowding bar of the home tiles, with a warning triangle
+    Row(
+            Modifier
                 .fillMaxWidth()
+                .clip(TileShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(OutlineWidth, tokens.ink, TileShape)
                 .semantics(mergeDescendants = true) {}) {
+        Box(
+                Modifier
+                    .width(8.dp)
+                    .fillMaxHeight()
+                    .background(tokens.busy))
         Row(Modifier.padding(SCREEN_PADDING), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(Icons.Filled.Warning, contentDescription = null, tint = colors.accent)
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Icon(Icons.Filled.Warning, contentDescription = null, tint = tokens.ink)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                         text = stringResource(R.string.reserve_overlap, overlap.code, overlap.roomId, range),
                         style = MaterialTheme.typography.bodyLarge,
@@ -251,10 +268,12 @@ private fun OverlapWarning(overlap: Reservation) {
 
 @Composable
 private fun InfoCard(text: String) {
-    Card(Modifier.fillMaxWidth()) {
-        Row(Modifier.padding(SCREEN_PADDING), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(Icons.Filled.Info, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Text(text, style = MaterialTheme.typography.bodyMedium)
-        }
-    }
+    Text(
+            text = text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = ReservationEtsTheme.extended.inkSoft,
+            modifier = Modifier
+                .fillMaxWidth()
+                .border(1.dp, ReservationEtsTheme.extended.rule, TileShape)
+                .padding(12.dp))
 }

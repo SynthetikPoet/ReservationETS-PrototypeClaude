@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Same values as LightColors / DarkColors in ui/theme/Color.kt, for the window before Compose draws. -->
-    <color name="window_background">#F7F9FC</color>
-    <color name="ic_launcher_background">#00658F</color>
+    <color name="window_background">#EEF1F4</color>
+    <color name="ic_launcher_background">#C8102E</color>
 </resources>

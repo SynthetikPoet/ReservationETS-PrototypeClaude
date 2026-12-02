@@ -11,13 +11,16 @@ import ca.etsmtl.reservationets.ui.common.SCREEN_PADDING
 import ca.etsmtl.reservationets.ui.common.ScreenScaffold
 import ca.etsmtl.reservationets.ui.common.StatusPill
 import ca.etsmtl.reservationets.ui.theme.AppTheme
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
 import ca.etsmtl.reservationets.ui.theme.StatusColor
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -28,7 +31,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -122,47 +124,50 @@ fun ReservationsScreen(container: AppContainer, onOpenRoom: (String) -> Unit) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ReservationCard(item: ReservationItem, onOpen: () -> Unit, onCancel: () -> Unit) {
     val reservation = item.reservation
+    val tokens = ReservationEtsTheme.extended
     val (statusText, statusColor) = statusStyle(item.status)
-    ElevatedCard(onClick = onOpen, modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.padding(SCREEN_PADDING), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(reservation.code, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                StatusPill(statusText, statusColor.container, statusColor.onContainer)
-            }
-            Text(reservation.roomId, style = MaterialTheme.typography.headlineSmall)
-            Text(
-                    text = listOfNotNull(item.building?.name, item.floorLabel).joinToString(" · "),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(
-                    text = stringResource(
-                            R.string.reserve_summary,
-                            reservation.date.format(DATE_FORMAT),
-                            stringResource(
-                                    R.string.schedule_time_range,
-                                    TimeText.clock(reservation.start),
-                                    TimeText.clock(reservation.end)),
-                            stringResource(R.string.people_value, reservation.people)),
-                    style = MaterialTheme.typography.bodyLarge)
-            if (item.status != ReservationStatus.PAST) {
-                TextButton(onClick = onCancel, modifier = Modifier.heightIn(min = MIN_TOUCH_TARGET)) {
-                    Icon(Icons.Filled.Delete, contentDescription = null)
-                    Text(stringResource(R.string.reservation_cancel), Modifier.padding(start = 8.dp))
+    val place = listOfNotNull(item.building?.name, item.floorLabel).joinToString(", ")
+    val time = stringResource(
+            R.string.schedule_time_range,
+            TimeText.clock(reservation.start),
+            TimeText.clock(reservation.end))
+    val description = "${reservation.roomId}, $place. ${reservation.date.format(DATE_FORMAT)}, $time, " +
+            stringResource(R.string.people_value, reservation.people)
+    // a past reservation is a spent ticket: the same shape, its stub in the quiet color
+    Ticket(
+            description = description,
+            modifier = Modifier.clickable(onClick = onOpen),
+            top = { TicketDetails(reservation, place, isBig = false) },
+            stub = {
+                FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                            text = reservation.code,
+                            style = MaterialTheme.typography.headlineMedium,
+                            color = if (item.status == ReservationStatus.PAST) tokens.inkSoft else tokens.ink)
+                    StatusPill(statusText, statusColor.container, statusColor.onContainer)
                 }
-            }
-        }
-    }
+                if (item.status != ReservationStatus.PAST) {
+                    TextButton(onClick = onCancel, modifier = Modifier.heightIn(min = MIN_TOUCH_TARGET)) {
+                        Icon(Icons.Filled.Delete, contentDescription = null, tint = tokens.ink)
+                        Text(stringResource(R.string.reservation_cancel), Modifier.padding(start = 8.dp), color = tokens.ink)
+                    }
+                }
+            })
 }
 
 @Composable
 private fun statusStyle(status: ReservationStatus): Pair<String, StatusColor> = when (status) {
     ReservationStatus.ACTIVE -> stringResource(R.string.reservation_status_active) to AppTheme.statusColors.calm
     ReservationStatus.UPCOMING -> stringResource(R.string.reservation_status_upcoming) to StatusColor(
-            MaterialTheme.colorScheme.primary,
-            MaterialTheme.colorScheme.primaryContainer,
-            MaterialTheme.colorScheme.onPrimaryContainer)
+            ReservationEtsTheme.extended.route,
+            MaterialTheme.colorScheme.tertiaryContainer,
+            MaterialTheme.colorScheme.onTertiaryContainer)
     ReservationStatus.PAST -> stringResource(R.string.reservation_status_past) to AppTheme.statusColors.unavailable
 }

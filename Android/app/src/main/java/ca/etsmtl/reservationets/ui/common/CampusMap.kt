@@ -3,10 +3,13 @@ package ca.etsmtl.reservationets.ui.common
 import ca.etsmtl.reservationets.R
 import ca.etsmtl.reservationets.domain.AreaSummary
 import ca.etsmtl.reservationets.domain.model.Building
-import ca.etsmtl.reservationets.ui.theme.AppTheme
+import ca.etsmtl.reservationets.ui.theme.OutlineWidth
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
+import ca.etsmtl.reservationets.ui.theme.TileShape
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -68,8 +71,9 @@ fun CampusMap(
             modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(20.dp))
-                .background(MaterialTheme.colorScheme.surfaceContainer)
+                .clip(TileShape)
+                .background(MaterialTheme.colorScheme.surface)
+                .border(1.dp, ReservationEtsTheme.extended.rule, TileShape)
                 .padding(MAP_PADDING)) {
         val largest = MapLayout.largestMarker(positions, maxWidth.value.toDouble(), MARKER_GAP.value.toDouble())
         val markerSize = min(MARKER_SIZE * fontScale.coerceAtLeast(1f), largest.dp)
@@ -77,17 +81,16 @@ fun CampusMap(
         val usable = maxWidth - markerSize
 
         buildings.forEachIndexed { index, (building, summary) ->
-            val colors = AppTheme.crowdingColor(summary.crowding.level)
             val description = stringResource(
                     R.string.map_building_description,
                     building.name,
                     stringResource(R.string.crowding_description, crowdingLabel(summary.crowding.level), summary.crowding.percent))
             Surface(
                     onClick = { onBuildingClick(building.id) },
-                    color = colors.container,
-                    contentColor = colors.onContainer,
-                    border = BorderStroke(2.dp, colors.accent),
-                    shape = RoundedCornerShape(16.dp),
+                    color = MaterialTheme.colorScheme.background,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    border = BorderStroke(OutlineWidth, MaterialTheme.colorScheme.outline),
+                    shape = TileShape,
                     modifier = Modifier
                         .offset(x = usable * positions[index].x.toFloat(), y = usable * positions[index].y.toFloat())
                         .size(markerSize)
@@ -98,10 +101,10 @@ fun CampusMap(
                         modifier = Modifier
                             .padding(4.dp)
                             .clearAndSetSemantics {}) {
-                    val nameStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                    val nameStyle = MaterialTheme.typography.headlineMedium
                     MarkerText(building.shortName, nameStyle)
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                        CrowdingGauge(summary.crowding.level, height = 12.dp)
+                        CrowdingShape(summary.crowding.level, shapeSize = 10.dp)
                         MarkerText(
                                 stringResource(R.string.crowding_percent, summary.crowding.percent),
                                 MaterialTheme.typography.labelSmall)

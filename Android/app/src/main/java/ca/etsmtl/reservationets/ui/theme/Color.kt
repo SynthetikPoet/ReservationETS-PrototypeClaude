@@ -5,62 +5,125 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
-// The brand color is a deep blue, on purpose not red: red, yellow and green are kept for crowding, so the
-// app's chrome never looks like a "Plein" signal.
+// Tokens of shared/DESIGN.md. Brand red is for primary buttons and the brand mark only; red/yellow/green
+// belong to crowding.
 
-/** Material color scheme of the light theme. */
+private val PaperLight = Color(0xFFEEF1F4)
+private val SurfaceLight = Color(0xFFFFFFFF)
+private val InkLight = Color(0xFF12202E)
+private val InkSoftLight = Color(0xFF52606F)
+private val RuleLight = Color(0xFFCBD3DC)
+
+private val PaperDark = Color(0xFF0E1621)
+private val SurfaceDark = Color(0xFF162232)
+private val InkDark = Color(0xFFE8EEF5)
+private val InkSoftDark = Color(0xFF9FB0C2)
+private val RuleDark = Color(0xFF2A3A4E)
+
+/** Material color scheme of the light theme (DESIGN.md, light column). */
 val LightColors = lightColorScheme(
-        primary = Color(0xFF00658F),
+        primary = Color(0xFFC8102E),
         onPrimary = Color(0xFFFFFFFF),
-        primaryContainer = Color(0xFFC7E7FF),
-        onPrimaryContainer = Color(0xFF001E2E),
-        secondary = Color(0xFF4F616E),
+        primaryContainer = Color(0xFFFBE3E7),
+        onPrimaryContainer = InkLight,
+        secondary = InkLight,
         onSecondary = Color(0xFFFFFFFF),
-        secondaryContainer = Color(0xFFD2E5F5),
-        onSecondaryContainer = Color(0xFF0B1D29),
-        tertiary = Color(0xFF62597C),
+        secondaryContainer = Color(0xFFDDE4EB),
+        onSecondaryContainer = InkLight,
+        tertiary = Color(0xFF1D5FD1),
         onTertiary = Color(0xFFFFFFFF),
-        tertiaryContainer = Color(0xFFE8DEFF),
-        onTertiaryContainer = Color(0xFF1E1635),
-        background = Color(0xFFF7F9FC),
-        onBackground = Color(0xFF181C20),
-        surface = Color(0xFFF7F9FC),
-        onSurface = Color(0xFF181C20),
-        surfaceVariant = Color(0xFFDDE3EA),
-        onSurfaceVariant = Color(0xFF41484D),
-        outline = Color(0xFF71787E),
-        outlineVariant = Color(0xFFC1C7CE),
-        error = Color(0xFFBA1A1A),
+        tertiaryContainer = Color(0xFFDCE7FA),
+        onTertiaryContainer = InkLight,
+        background = PaperLight,
+        onBackground = InkLight,
+        surface = SurfaceLight,
+        onSurface = InkLight,
+        surfaceVariant = Color(0xFFE3E8ED),
+        onSurfaceVariant = InkSoftLight,
+        surfaceTint = Color.Transparent,
+        surfaceContainerLowest = SurfaceLight,
+        surfaceContainerLow = SurfaceLight,
+        surfaceContainer = SurfaceLight,
+        surfaceContainerHigh = Color(0xFFE6EAEF),
+        surfaceContainerHighest = Color(0xFFDDE3E9),
+        outline = InkLight,
+        outlineVariant = RuleLight,
+        error = Color(0xFFD92D20),
         onError = Color(0xFFFFFFFF),
-        errorContainer = Color(0xFFFFDAD6),
-        onErrorContainer = Color(0xFF410002))
+        errorContainer = Color(0xFFFBE1DE),
+        onErrorContainer = Color(0xFF5C0F09))
 
-/** Material color scheme of the dark theme. */
+/** Material color scheme of the dark theme (DESIGN.md, dark column). */
 val DarkColors = darkColorScheme(
-        primary = Color(0xFF85CFFF),
-        onPrimary = Color(0xFF00344C),
-        primaryContainer = Color(0xFF004C6C),
-        onPrimaryContainer = Color(0xFFC7E7FF),
-        secondary = Color(0xFFB6C9D8),
-        onSecondary = Color(0xFF21323E),
-        secondaryContainer = Color(0xFF374955),
-        onSecondaryContainer = Color(0xFFD2E5F5),
-        tertiary = Color(0xFFCCC0E9),
-        onTertiary = Color(0xFF332B4B),
-        tertiaryContainer = Color(0xFF4A4263),
-        onTertiaryContainer = Color(0xFFE8DEFF),
-        background = Color(0xFF0F1418),
-        onBackground = Color(0xFFDFE3E8),
-        surface = Color(0xFF0F1418),
-        onSurface = Color(0xFFDFE3E8),
-        surfaceVariant = Color(0xFF41484D),
-        onSurfaceVariant = Color(0xFFC1C7CE),
-        outline = Color(0xFF8B9198),
-        outlineVariant = Color(0xFF41484D),
-        error = Color(0xFFFFB4AB),
-        onError = Color(0xFF690005),
-        errorContainer = Color(0xFF93000A),
-        onErrorContainer = Color(0xFFFFDAD6))
+        primary = Color(0xFFFF4D63),
+        onPrimary = Color(0xFF0E1621),
+        primaryContainer = Color(0xFF4A1A25),
+        onPrimaryContainer = InkDark,
+        secondary = InkDark,
+        onSecondary = PaperDark,
+        secondaryContainer = Color(0xFF243448),
+        onSecondaryContainer = InkDark,
+        tertiary = Color(0xFF6FA0FF),
+        onTertiary = PaperDark,
+        tertiaryContainer = Color(0xFF1B2F55),
+        onTertiaryContainer = InkDark,
+        background = PaperDark,
+        onBackground = InkDark,
+        surface = SurfaceDark,
+        onSurface = InkDark,
+        surfaceVariant = Color(0xFF1E2D40),
+        onSurfaceVariant = InkSoftDark,
+        surfaceTint = Color.Transparent,
+        surfaceContainerLowest = PaperDark,
+        surfaceContainerLow = SurfaceDark,
+        surfaceContainer = SurfaceDark,
+        surfaceContainerHigh = Color(0xFF1E2D40),
+        surfaceContainerHighest = Color(0xFF263749),
+        outline = InkDark,
+        outlineVariant = RuleDark,
+        error = Color(0xFFFF6B5E),
+        onError = PaperDark,
+        errorContainer = Color(0xFF5A1D18),
+        onErrorContainer = InkDark)
+
+/**
+ * Responsibility: the DESIGN.md tokens that Material's ColorScheme has no slot for.
+ * @property ink Text, plan lines and outlines.
+ * @property inkSoft Secondary text.
+ * @property rule Hairlines and dividers.
+ * @property brand Primary buttons and the brand mark.
+ * @property route Itinerary line, links, focus ring.
+ * @property calm Green, crowding "Calme".
+ * @property busy Yellow, crowding "Moyen".
+ * @property onBusy Text on [busy] (ink in light mode, paper in dark mode).
+ * @property full Red, crowding "Plein".
+ * @property paper Page background.
+ */
+@Immutable
+data class ExtendedColors(
+    val ink: Color,
+    val inkSoft: Color,
+    val rule: Color,
+    val brand: Color,
+    val route: Color,
+    val calm: Color,
+    val busy: Color,
+    val onBusy: Color,
+    val full: Color,
+    val paper: Color,
+)
+
+/** Extended tokens of the light theme. */
+val LightExtendedColors = ExtendedColors(
+        ink = InkLight, inkSoft = InkSoftLight, rule = RuleLight, brand = Color(0xFFC8102E),
+        route = Color(0xFF1D5FD1), calm = Color(0xFF1F8A4C), busy = Color(0xFFF2B705), onBusy = InkLight,
+        full = Color(0xFFD92D20), paper = PaperLight)
+
+/** Extended tokens of the dark theme. */
+val DarkExtendedColors = ExtendedColors(
+        ink = InkDark, inkSoft = InkSoftDark, rule = RuleDark, brand = Color(0xFFFF4D63),
+        route = Color(0xFF6FA0FF), calm = Color(0xFF3DD27A), busy = Color(0xFFFFD23F), onBusy = PaperDark,
+        full = Color(0xFFFF6B5E), paper = PaperDark)
 
 /**
  * Responsibility: the three colors of one status (crowding level or alert severity).
@@ -72,7 +135,7 @@ val DarkColors = darkColorScheme(
 data class StatusColor(val accent: Color, val container: Color, val onContainer: Color)
 
 /**
- * Responsibility: the status palette that Material does not have: green / yellow / red and "unavailable".
+ * Responsibility: status colors derived from the tokens, kept for the screens that already use them.
  * @property calm Green, "Calme".
  * @property moderate Yellow, "Moyen".
  * @property full Red, "Plein".
@@ -90,20 +153,20 @@ data class StatusColors(
     val route: Color,
 )
 
-/** Status palette of the light theme. Yellow text uses a dark amber so it stays readable on white. */
+/** Status palette of the light theme: accents are the tokens, containers are soft tints readable under ink. */
 val LightStatusColors = StatusColors(
-        calm = StatusColor(Color(0xFF1B7F3B), Color(0xFFD4F5DC), Color(0xFF00391A)),
-        moderate = StatusColor(Color(0xFF9A6B00), Color(0xFFFFEFB8), Color(0xFF3D2E00)),
-        full = StatusColor(Color(0xFFC62828), Color(0xFFFFDAD6), Color(0xFF410002)),
-        unavailable = StatusColor(Color(0xFF6F767C), Color(0xFFE3E6EA), Color(0xFF2C3135)),
-        elevator = Color(0xFF62597C),
-        route = Color(0xFF00658F))
+        calm = StatusColor(Color(0xFF1F8A4C), Color(0xFFDDF1E5), InkLight),
+        moderate = StatusColor(Color(0xFFF2B705), Color(0xFFFBF0C6), InkLight),
+        full = StatusColor(Color(0xFFD92D20), Color(0xFFFBE1DE), InkLight),
+        unavailable = StatusColor(InkSoftLight, Color(0xFFE3E7EC), InkLight),
+        elevator = InkSoftLight,
+        route = Color(0xFF1D5FD1))
 
 /** Status palette of the dark theme. */
 val DarkStatusColors = StatusColors(
-        calm = StatusColor(Color(0xFF6FDB8A), Color(0xFF0F5226), Color(0xFFC8F5D2)),
-        moderate = StatusColor(Color(0xFFF2C94C), Color(0xFF5A4500), Color(0xFFFFEFB8)),
-        full = StatusColor(Color(0xFFFF8A80), Color(0xFF7A1C17), Color(0xFFFFDAD6)),
-        unavailable = StatusColor(Color(0xFF9AA1A7), Color(0xFF2C3237), Color(0xFFDDE1E5)),
-        elevator = Color(0xFFCCC0E9),
-        route = Color(0xFF85CFFF))
+        calm = StatusColor(Color(0xFF3DD27A), Color(0xFF123B28), InkDark),
+        moderate = StatusColor(Color(0xFFFFD23F), Color(0xFF433A14), InkDark),
+        full = StatusColor(Color(0xFFFF6B5E), Color(0xFF4D1F1C), InkDark),
+        unavailable = StatusColor(InkSoftDark, Color(0xFF1E2D40), InkDark),
+        elevator = InkSoftDark,
+        route = Color(0xFF6FA0FF))

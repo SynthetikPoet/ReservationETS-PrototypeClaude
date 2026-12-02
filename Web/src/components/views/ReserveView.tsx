@@ -41,8 +41,8 @@ function ChoiceChip({
 }) {
     return (
         <label
-            className={`inline-flex min-h-11 cursor-pointer items-center rounded-lg border px-3 font-medium has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-action ${
-                isChecked ? "border-action bg-action text-white" : "border-line bg-surface hover:border-action"
+            className={`inline-flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] px-4 font-display text-xl leading-none font-semibold has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-route ${
+                isChecked ? "border-ink bg-ink text-surface" : "border-ink bg-surface hover:bg-route-soft"
             }`}
         >
             <input type="radio" name={name} checked={isChecked} onChange={onSelect} className="sr-only" />
@@ -58,61 +58,65 @@ function ChoiceChip({
  */
 function Confirmation({ reservation, room }: { reservation: Reservation; room: Room }) {
     const building = findBuilding(CAMPUS, room.buildingId);
+    const people = `${reservation.people} ${reservation.people > 1 ? "personnes" : "personne"}`;
     return (
-        <section aria-labelledby="confirm-title" className="flex flex-col gap-4">
-            <div role="status" className="flex items-center gap-2 text-calm">
-                <CircleCheck aria-hidden="true" className="size-7" />
-                <h1 id="confirm-title" className="text-3xl font-extrabold tracking-tight text-ink">
+        <section aria-labelledby="confirm-title" className="flex flex-col gap-6">
+            <div role="status" className="flex items-center gap-3">
+                <CircleCheck aria-hidden="true" className="size-8 shrink-0 text-calm" />
+                <h1 id="confirm-title" className="text-[28px] font-bold sm:text-[44px]">
                     Réservation confirmée
                 </h1>
             </div>
-            <div className="overflow-hidden rounded-2xl border-2 border-ink bg-surface">
-                <div className="bg-ink px-4 py-3 text-white">
-                    <p className="text-sm text-white/75">Numéro de réservation</p>
-                    <p className="text-4xl font-black tracking-wide [font-stretch:75%]">{reservation.id}</p>
+
+            {/* the ticket: the room, the time, a dashed tear line, then the code */}
+            <div className="relative max-w-xl overflow-hidden rounded-tile border-[1.5px] border-ink bg-surface">
+                <div className="flex flex-col gap-1 p-5">
+                    <p className="text-sm text-ink-soft">Salle</p>
+                    <p className="font-display text-[72px] leading-none font-bold">{room.id}</p>
+                    <p className="text-ink-soft">{building?.name}</p>
+                    <p className="mt-3 font-display text-[44px] leading-none font-semibold">
+                        {formatClock(reservation.start)} – {formatClock(reservation.end)}
+                    </p>
+                    <p className="first-letter:uppercase">{formatDateKey(reservation.dateKey)}</p>
+                    <p className="text-ink-soft">
+                        {formatDuration(reservation.end - reservation.start)}, {people}
+                    </p>
                 </div>
-                <dl className="grid gap-3 p-4 sm:grid-cols-2">
-                    <div>
-                        <dt className="text-sm text-muted">Salle</dt>
-                        <dd className="text-lg font-bold">
-                            {room.id}, {building?.name}
-                        </dd>
-                    </div>
-                    <div>
-                        <dt className="text-sm text-muted">Date</dt>
-                        <dd className="text-lg font-bold first-letter:uppercase">
-                            {formatDateKey(reservation.dateKey)}
-                        </dd>
-                    </div>
-                    <div>
-                        <dt className="text-sm text-muted">Heure</dt>
-                        <dd className="text-lg font-bold">
-                            {formatClock(reservation.start)} – {formatClock(reservation.end)} (
-                            {formatDuration(reservation.end - reservation.start)})
-                        </dd>
-                    </div>
-                    <div>
-                        <dt className="text-sm text-muted">Personnes</dt>
-                        <dd className="text-lg font-bold">{reservation.people}</dd>
-                    </div>
-                </dl>
-                <p className="flex items-start gap-2 border-t border-line px-4 py-3 text-sm text-muted">
-                    <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-                    Rappel : une réservation dure au plus {formatDuration(CAMPUS.rules.reservation.maxMinutes)}. Notez
-                    votre numéro ; vous pourrez annuler dans « Mes réservations ».
-                </p>
+
+                <div className="relative">
+                    <span
+                        aria-hidden="true"
+                        className="absolute -top-3 -left-3 size-6 rounded-full border-[1.5px] border-ink bg-paper"
+                    />
+                    <span
+                        aria-hidden="true"
+                        className="absolute -top-3 -right-3 size-6 rounded-full border-[1.5px] border-ink bg-paper"
+                    />
+                    <div className="mx-5 border-t-2 border-dashed border-ink-soft" />
+                </div>
+
+                <div className="flex flex-col gap-1 p-5">
+                    <p className="text-sm text-ink-soft">Numéro de réservation</p>
+                    <p className="font-display text-[44px] leading-none font-bold tracking-wider">{reservation.id}</p>
+                </div>
             </div>
+
+            <p className="flex max-w-xl items-start gap-2 text-sm text-ink-soft">
+                <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+                Rappel : une réservation dure au plus {formatDuration(CAMPUS.rules.reservation.maxMinutes)}. Notez votre
+                numéro ; vous pourrez annuler dans « Mes réservations ».
+            </p>
             <div className="flex flex-wrap gap-2">
                 <Link
                     href={`${roomHref(room)}/itineraire`}
-                    className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-action px-5 font-bold text-white hover:bg-action-strong"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-tile bg-brand px-5 font-semibold text-paper hover:opacity-90"
                 >
                     <Navigation aria-hidden="true" className="size-5" />
                     Itinéraire vers la salle
                 </Link>
                 <Link
                     href="/reservations"
-                    className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-line bg-surface px-5 font-bold hover:border-action"
+                    className="inline-flex min-h-12 items-center gap-2 rounded-tile border-[1.5px] border-ink bg-surface px-5 font-semibold hover:bg-route-soft"
                 >
                     <CalendarCheck aria-hidden="true" className="size-5" />
                     Mes réservations
@@ -149,7 +153,7 @@ export function ReserveView({ roomId }: { roomId: string }) {
     const crumbs = placeCrumbs(building, floor, room, "Réserver");
     if (confirmed !== null) {
         return (
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-6">
                 <Breadcrumbs items={crumbs} />
                 <Confirmation reservation={confirmed} room={room} />
             </div>
@@ -158,16 +162,16 @@ export function ReserveView({ roomId }: { roomId: string }) {
 
     if (!room.reservable) {
         return (
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-6">
                 <Breadcrumbs items={crumbs} />
-                <h1 className="text-3xl font-extrabold tracking-tight">Premier arrivé, premier servi</h1>
-                <p className="max-w-prose text-muted">
+                <h1 className="text-[28px] font-bold sm:text-[44px]">Premier arrivé, premier servi</h1>
+                <p className="max-w-prose text-ink-soft">
                     La salle {room.id} ({room.kindLabel.toLowerCase()}) ne se réserve pas : les places sont à qui arrive
                     en premier. L&apos;itinéraire vous y mène.
                 </p>
                 <Link
                     href={`${roomHref(room)}/itineraire`}
-                    className="inline-flex min-h-12 items-center gap-2 self-start rounded-xl bg-action px-5 font-bold text-white hover:bg-action-strong"
+                    className="inline-flex min-h-12 items-center gap-2 self-start rounded-tile bg-brand px-5 font-semibold text-paper hover:opacity-90"
                 >
                     <Navigation aria-hidden="true" className="size-5" />
                     Itinéraire
@@ -178,9 +182,9 @@ export function ReserveView({ roomId }: { roomId: string }) {
 
     if (state === null || status === null) {
         return (
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-6">
                 <Breadcrumbs items={crumbs} />
-                <div className="h-64 animate-pulse rounded-2xl bg-surface" />
+                <div className="h-64 animate-pulse rounded-tile bg-rule" />
             </div>
         );
     }
@@ -189,10 +193,10 @@ export function ReserveView({ roomId }: { roomId: string }) {
     const slots = freeUntil === null ? [] : startSlotOptions(rules, state.clock, freeUntil);
     if (freeUntil === null || slots.length === 0) {
         return (
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-6">
                 <Breadcrumbs items={crumbs} />
-                <h1 className="text-3xl font-extrabold tracking-tight">Réservation impossible pour le moment</h1>
-                <p className="max-w-prose text-muted">
+                <h1 className="text-[28px] font-bold sm:text-[44px]">Réservation impossible pour le moment</h1>
+                <p className="max-w-prose text-ink-soft">
                     {freeUntil === null
                         ? `Cette salle n'est pas libre en ce moment. ${unavailableSentence(status)}`
                         : `Elle n'est libre que jusqu'à ${formatClock(freeUntil)} : moins que la durée minimale de ${formatDuration(rules.reservation.minMinutes)}.`}{" "}
@@ -201,7 +205,7 @@ export function ReserveView({ roomId }: { roomId: string }) {
                 </p>
                 <Link
                     href={roomHref(room)}
-                    className="min-h-11 self-start rounded-lg border border-line bg-surface px-4 py-2.5 font-medium hover:border-action"
+                    className="inline-flex min-h-11 items-center self-start rounded-tile border-[1.5px] border-ink bg-surface px-4 font-medium hover:bg-route-soft"
                 >
                     Retour à {room.id}
                 </Link>
@@ -234,11 +238,11 @@ export function ReserveView({ roomId }: { roomId: string }) {
     };
 
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
             <Breadcrumbs items={crumbs} />
             <header>
-                <h1 className="text-3xl font-extrabold tracking-tight">Réserver {room.id}</h1>
-                <p className="text-muted">
+                <h1 className="text-[28px] font-bold sm:text-[44px]">Réserver {room.id}</h1>
+                <p className="text-ink-soft">
                     Simulation. La salle est libre jusqu&apos;à {formatClock(freeUntil)} : une réservation ne peut pas
                     aller plus loin.
                 </p>
@@ -252,7 +256,7 @@ export function ReserveView({ roomId }: { roomId: string }) {
                 }}
             >
                 <fieldset className="flex flex-col gap-2">
-                    <legend className="mb-2 text-lg font-bold">Début</legend>
+                    <legend className="mb-2 text-xl font-semibold">Début</legend>
                     <div className="flex flex-wrap gap-2">
                         {slots.map((slot, index) => (
                             <ChoiceChip
@@ -267,7 +271,7 @@ export function ReserveView({ roomId }: { roomId: string }) {
                 </fieldset>
 
                 <fieldset className="flex flex-col gap-2">
-                    <legend className="mb-2 text-lg font-bold">Durée</legend>
+                    <legend className="mb-2 text-xl font-semibold">Durée</legend>
                     <div className="flex flex-wrap gap-2">
                         {durations.map((option) => (
                             <ChoiceChip
@@ -279,7 +283,7 @@ export function ReserveView({ roomId }: { roomId: string }) {
                             />
                         ))}
                     </div>
-                    <p className="text-sm text-muted">
+                    <p className="text-sm text-ink-soft">
                         De {formatDuration(rules.reservation.minMinutes)} à{" "}
                         {formatDuration(rules.reservation.maxMinutes)}, par tranches de{" "}
                         {formatDuration(rules.reservation.stepMinutes)}, sans dépasser {formatClock(freeUntil)}.
@@ -287,14 +291,14 @@ export function ReserveView({ roomId }: { roomId: string }) {
                 </fieldset>
 
                 <div className="flex flex-col gap-2">
-                    <label htmlFor="people" className="text-lg font-bold">
+                    <label htmlFor="people" className="text-xl font-semibold">
                         Nombre de personnes
                     </label>
                     <select
                         id="people"
                         value={people}
                         onChange={(event) => setPeople(Number(event.target.value))}
-                        className="min-h-11 w-40 rounded-lg border border-line bg-surface px-3"
+                        className="min-h-11 w-full max-w-48 rounded-tile border-[1.5px] border-ink bg-surface px-3"
                     >
                         {peopleOptions(room.capacityMin, room.capacityMax).map((option) => (
                             <option key={option} value={option}>
@@ -302,25 +306,29 @@ export function ReserveView({ roomId }: { roomId: string }) {
                             </option>
                         ))}
                     </select>
-                    <p className="text-sm text-muted">
+                    <p className="text-sm text-ink-soft">
                         Cette salle accueille de {room.capacityMin} à {room.capacityMax} personnes.
                     </p>
                 </div>
 
-                <div className="rounded-2xl border border-line bg-surface p-4" aria-live="polite">
-                    <p className="text-sm text-muted">Votre réservation</p>
-                    <p className="text-xl font-bold">
-                        {room.id}, <span className="first-letter:uppercase">{formatDateKey(state.clock.dateKey)}</span>
+                <div className="rounded-tile border-[1.5px] border-dashed border-ink bg-surface p-4" aria-live="polite">
+                    <p className="text-sm text-ink-soft">Votre réservation</p>
+                    <p className="font-display text-[44px] leading-none font-bold">{room.id}</p>
+                    <p className="mt-1 font-display text-[28px] leading-none font-semibold">
+                        {formatClock(start)} – {formatClock(end)}
                     </p>
-                    <p className="text-xl font-bold">
-                        {formatClock(start)} – {formatClock(end)} ({formatDuration(effectiveDuration)}), {people}{" "}
-                        {people > 1 ? "personnes" : "personne"}
+                    <p className="mt-1 text-lg">
+                        <span className="first-letter:uppercase">{formatDateKey(state.clock.dateKey)}</span>,{" "}
+                        {formatDuration(effectiveDuration)}, {people} {people > 1 ? "personnes" : "personne"}
                     </p>
                 </div>
 
                 {overlap !== null && (
-                    <div role="alert" className="flex gap-3 rounded-xl border-l-4 border-full bg-full-soft p-3">
-                        <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-full" />
+                    <div
+                        role="alert"
+                        className="flex gap-3 rounded-tile border-[1.5px] border-ink border-l-[6px] border-l-full bg-full-soft p-3"
+                    >
+                        <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
                         <div>
                             <p className="font-bold">Vous avez déjà une réservation à cette heure-là.</p>
                             <p>
@@ -330,7 +338,7 @@ export function ReserveView({ roomId }: { roomId: string }) {
                             </p>
                             <Link
                                 href="/reservations"
-                                className="mt-1 inline-block font-semibold text-action underline underline-offset-4"
+                                className="mt-1 inline-flex min-h-11 items-center font-semibold text-route underline underline-offset-4"
                             >
                                 Voir mes réservations
                             </Link>
@@ -341,7 +349,7 @@ export function ReserveView({ roomId }: { roomId: string }) {
                 <button
                     type="submit"
                     disabled={overlap !== null}
-                    className="min-h-14 rounded-xl bg-action px-6 text-lg font-bold text-white hover:bg-action-strong disabled:cursor-not-allowed disabled:bg-closed sm:self-start"
+                    className="min-h-14 rounded-tile bg-brand px-6 text-lg font-semibold text-paper hover:opacity-90 disabled:cursor-not-allowed disabled:bg-ink-soft disabled:opacity-60 sm:self-start"
                 >
                     Confirmer la réservation
                 </button>

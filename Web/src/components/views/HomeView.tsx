@@ -81,10 +81,10 @@ export function HomeView() {
         <div className="flex flex-col gap-6">
             <section aria-labelledby="home-title" className="flex flex-col gap-4">
                 <div>
-                    <h1 id="home-title" className="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">
+                    <h1 id="home-title" className="text-[44px] leading-[1.05] font-bold">
                         Où travailler maintenant ?
                     </h1>
-                    <p className="mt-1 text-muted">
+                    <p className="mt-1 text-ink-soft">
                         L&apos;achalandage de chaque pavillon, mesuré en direct. Vert : calme. Jaune : moyen. Rouge :
                         plein.
                     </p>
@@ -104,22 +104,22 @@ export function HomeView() {
             {activeAlerts.length > 0 && (
                 <Link
                     href="/alertes"
-                    className="flex min-h-12 items-center gap-3 rounded-xl border border-moderate-mark bg-moderate-soft px-4 py-2 hover:border-moderate"
+                    className="flex min-h-12 items-center gap-3 rounded-[2px] border-[1.5px] border-ink bg-busy-soft px-4 py-2 hover:bg-route-soft"
                 >
-                    <Bell aria-hidden="true" className="size-5 shrink-0 text-moderate" />
+                    <Bell aria-hidden="true" className="size-5 shrink-0" />
                     <span className="flex-1">
                         <span className="font-bold">
                             {activeAlerts.length} alerte{activeAlerts.length > 1 ? "s" : ""} en cours
                         </span>
-                        <span className="text-muted"> : {activeAlerts.map((alert) => alert.title).join(", ")}</span>
+                        <span className="text-ink-soft"> : {activeAlerts.map((alert) => alert.title).join(", ")}</span>
                     </span>
-                    <span className="font-semibold text-action">Voir les alertes</span>
+                    <span className="font-semibold text-route">Voir les alertes</span>
                 </Link>
             )}
 
             {isFiltered && state !== null && (
                 <section aria-labelledby="matches-title" className="flex flex-col gap-3">
-                    <h2 id="matches-title" className="text-xl font-bold" aria-live="polite">
+                    <h2 id="matches-title" className="text-[28px] font-bold" aria-live="polite">
                         {matchingRooms.length === 0
                             ? "Aucune salle libre ne correspond"
                             : `${matchingRooms.length} salle${matchingRooms.length > 1 ? "s" : ""} libre${
@@ -127,7 +127,7 @@ export function HomeView() {
                               } maintenant`}
                     </h2>
                     {matchingRooms.length === 0 && (
-                        <p className="text-muted">
+                        <p className="text-ink-soft">
                             Retirez un filtre ou réduisez la taille de l&apos;équipe pour voir plus de salles.
                         </p>
                     )}
@@ -140,7 +140,7 @@ export function HomeView() {
                         <button
                             type="button"
                             onClick={() => setIsShowingAll(!isShowingAll)}
-                            className="min-h-11 self-start rounded-lg border border-line bg-surface px-4 font-medium hover:border-action"
+                            className="min-h-11 self-start rounded-[2px] border-[1.5px] border-ink bg-surface px-4 font-medium hover:bg-route-soft"
                         >
                             {isShowingAll ? "Afficher moins" : `Afficher les ${matchingRooms.length} salles`}
                         </button>
@@ -149,12 +149,12 @@ export function HomeView() {
             )}
 
             <section aria-labelledby="favorites-title" className="flex flex-col gap-3">
-                <h2 id="favorites-title" className="flex items-center gap-2 text-xl font-bold">
-                    <Star aria-hidden="true" className="size-5 fill-moderate-mark stroke-moderate" />
+                <h2 id="favorites-title" className="flex items-center gap-2 text-[28px] font-bold">
+                    <Star aria-hidden="true" className="size-5 fill-busy stroke-ink" />
                     Mes favoris
                 </h2>
                 {snapshot.isReady && favoriteStatuses.length === 0 && (
-                    <p className="rounded-xl border border-dashed border-line px-4 py-3 text-muted">
+                    <p className="rounded-[2px] border-[1.5px] border-dashed border-ink px-4 py-3 text-ink-soft">
                         Ouvrez une salle et touchez « Ajouter aux favoris » pour la retrouver ici en un geste.
                     </p>
                 )}
@@ -167,9 +167,9 @@ export function HomeView() {
                 )}
             </section>
 
-            <section aria-labelledby="buildings-title" className="grid gap-4 lg:grid-cols-[1fr_300px] lg:items-start">
+            <section aria-labelledby="buildings-title" className="grid gap-4 lg:grid-cols-[1fr_320px] lg:items-start">
                 <div className="flex flex-col gap-3">
-                    <h2 id="buildings-title" className="text-xl font-bold">
+                    <h2 id="buildings-title" className="text-[28px] font-bold">
                         Pavillons
                     </h2>
                     <ul className="grid gap-3 sm:grid-cols-2">

@@ -10,7 +10,12 @@ import ca.etsmtl.reservationets.domain.model.AlertSeverity
 import ca.etsmtl.reservationets.domain.time.SimulatedClock
 import ca.etsmtl.reservationets.domain.time.TimeText
 import ca.etsmtl.reservationets.ui.theme.AppTheme
+import ca.etsmtl.reservationets.ui.theme.BarlowCondensedFamily
+import ca.etsmtl.reservationets.ui.theme.OutlineWidth
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
+import ca.etsmtl.reservationets.ui.theme.TileShape
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -18,6 +23,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -109,29 +117,13 @@ fun CrowdingGauge(level: CrowdingLevel, modifier: Modifier = Modifier, height: D
 }
 
 /**
- * Shows a crowding level as gauge + label + percentage, colored ("Calme · 34 %").
+ * Shows a crowding level as shape + label + percentage ("Calme 34 %"). Same as [CrowdingBadge].
  * @param summary The crowding.
  * @param modifier The modifier.
  */
 @Composable
 fun CrowdingIndicator(summary: CrowdingSummary, modifier: Modifier = Modifier) {
-    val colors = AppTheme.crowdingColor(summary.level)
-    val label = crowdingLabel(summary.level)
-    val description = stringResource(R.string.crowding_description, label, summary.percent)
-    Surface(
-            color = colors.container,
-            contentColor = colors.onContainer,
-            shape = RoundedCornerShape(50),
-            modifier = modifier.clearAndSetSemantics { contentDescription = description }) {
-        Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)) {
-            CrowdingGauge(summary.level, height = 16.dp)
-            Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-            Text(stringResource(R.string.crowding_percent, summary.percent), style = MaterialTheme.typography.labelLarge)
-        }
-    }
+    CrowdingBadge(summary, modifier)
 }
 
 /**
@@ -142,12 +134,11 @@ fun CrowdingIndicator(summary: CrowdingSummary, modifier: Modifier = Modifier) {
 @Composable
 fun CrowdingBar(summary: CrowdingSummary, modifier: Modifier = Modifier) {
     val color = AppTheme.crowdingColor(summary.level).accent
-    val track = MaterialTheme.colorScheme.surfaceVariant
+    val track = ReservationEtsTheme.extended.rule
     val fraction = summary.ratio.toFloat().coerceIn(0f, 1f)
     Canvas(modifier.fillMaxWidth().padding(vertical = 2.dp).height(6.dp)) {
-        val radius = CornerRadius(size.height / 2)
-        drawRoundRect(color = track, cornerRadius = radius)
-        drawRoundRect(color = color, size = Size(size.width * fraction, size.height), cornerRadius = radius)
+        drawRect(color = track)
+        drawRect(color = color, size = Size(size.width * fraction, size.height))
     }
 }
 
@@ -161,7 +152,12 @@ fun CrowdingBar(summary: CrowdingSummary, modifier: Modifier = Modifier) {
  */
 @Composable
 fun StatusPill(text: String, container: Color, content: Color, modifier: Modifier = Modifier, icon: ImageVector? = null) {
-    Surface(color = container, contentColor = content, shape = RoundedCornerShape(50), modifier = modifier) {
+    Surface(
+            color = container,
+            contentColor = content,
+            shape = CircleShape,
+            border = BorderStroke(1.dp, content.copy(alpha = 0.35f)),
+            modifier = modifier) {
         Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -240,8 +236,8 @@ fun UpdateBar(snapshot: CampusSnapshot, onRefresh: () -> Unit, modifier: Modifie
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                     text = stringResource(R.string.updated_at, TimeText.clock(snapshot.now.toLocalTime()), age),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontFamily = BarlowCondensedFamily, fontWeight = FontWeight.SemiBold),
+                    color = ReservationEtsTheme.extended.inkSoft,
                     modifier = Modifier.weight(1f))
             if (snapshot.isDemo) {
                 DemoPill(Modifier.padding(end = 4.dp))
@@ -254,7 +250,7 @@ fun UpdateBar(snapshot: CampusSnapshot, onRefresh: () -> Unit, modifier: Modifie
             Text(
                     text = stringResource(R.string.demo_explanation),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    color = ReservationEtsTheme.extended.inkSoft)
         }
     }
 }
@@ -285,34 +281,44 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
 fun AlertCard(alert: Alert, snapshot: CampusSnapshot, onClick: (() -> Unit)?, modifier: Modifier = Modifier) {
     val colors = AppTheme.severityColor(alert.severity)
     val clickModifier = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
-    Card(
-            colors = CardDefaults.cardColors(containerColor = colors.container, contentColor = colors.onContainer),
+    Surface(
+            color = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            shape = TileShape,
+            border = BorderStroke(OutlineWidth, MaterialTheme.colorScheme.outline),
             modifier = modifier
                 .fillMaxWidth()
-                .clip(CardDefaults.shape)
+                .clip(TileShape)
                 .then(clickModifier)) {
-        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Icon(severityIcon(alert.severity), contentDescription = null, tint = colors.accent)
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                        text = severityLabel(alert.severity).uppercase(FRENCH),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold)
-                Text(alert.title, style = MaterialTheme.typography.titleMedium)
-                Text(
-                        text = "${alertPlace(alert, snapshot)} · " + stringResource(
-                                R.string.schedule_time_range,
-                                TimeText.clock(alert.start),
-                                TimeText.clock(alert.end)),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold)
-                Text(alert.message, style = MaterialTheme.typography.bodyMedium)
-            }
-            if (onClick != null) {
-                Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = stringResource(R.string.alert_open_place),
-                        modifier = Modifier.align(Alignment.CenterVertically))
+        Row(Modifier.height(IntrinsicSize.Min)) {
+            Box(
+                    Modifier
+                        .width(6.dp)
+                        .fillMaxHeight()
+                        .background(colors.accent))
+            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(severityIcon(alert.severity), contentDescription = null)
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                            text = severityLabel(alert.severity),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = ReservationEtsTheme.extended.inkSoft)
+                    Text(alert.title, style = MaterialTheme.typography.titleMedium)
+                    Text(
+                            text = "${alertPlace(alert, snapshot)} · " + stringResource(
+                                    R.string.schedule_time_range,
+                                    TimeText.clock(alert.start),
+                                    TimeText.clock(alert.end)),
+                            style = MaterialTheme.typography.bodyMedium,
+                            fontWeight = FontWeight.SemiBold)
+                    Text(alert.message, style = MaterialTheme.typography.bodyMedium)
+                }
+                if (onClick != null) {
+                    Icon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = stringResource(R.string.alert_open_place),
+                            modifier = Modifier.align(Alignment.CenterVertically))
+                }
             }
         }
     }
@@ -350,18 +356,21 @@ fun RoomRow(
             modifier = modifier
                 .fillMaxWidth()
                 .heightIn(min = MIN_TOUCH_TARGET)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(TileShape)
                 .clickable(onClick = onClick)
                 .padding(horizontal = 8.dp, vertical = 10.dp)) {
-        Box(
-                Modifier
-                    .size(14.dp)
-                    .clip(CircleShape)
-                    .background(colors.accent)
-                    .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape))
+        if (state.isAvailable) {
+            CrowdingShape(roomCrowding(state, snapshot.campus.rules))
+        } else {
+            Box(
+                    Modifier
+                        .size(14.dp)
+                        .clip(CircleShape)
+                        .border(OutlineWidth, colors.accent, CircleShape))
+        }
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(state.room.id, style = MaterialTheme.typography.titleMedium)
+                Text(state.room.id, style = MaterialTheme.typography.titleLarge)
                 Text(
                         text = state.room.kindLabel,
                         style = MaterialTheme.typography.bodySmall,
@@ -443,11 +452,12 @@ fun Stepper(
 @Composable
 fun FactTile(label: String, value: String, modifier: Modifier = Modifier) {
     Surface(
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            shape = RoundedCornerShape(16.dp),
+            color = MaterialTheme.colorScheme.surface,
+            shape = TileShape,
+            border = BorderStroke(1.dp, ReservationEtsTheme.extended.rule),
             modifier = modifier.semantics(mergeDescendants = true) {}) {
         Column(Modifier.padding(12.dp)) {
-            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(label, style = MaterialTheme.typography.labelMedium, color = ReservationEtsTheme.extended.inkSoft)
             Text(value, style = MaterialTheme.typography.titleLarge)
         }
     }
@@ -465,4 +475,33 @@ fun EmptyMessage(text: String, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = modifier.padding(SCREEN_PADDING))
+}
+
+/**
+ * Draws a flat tile: surface fill, 1.5 dp ink outline, 4 dp corners, no shadow. Clickable when [onClick] is set.
+ * @param modifier The modifier.
+ * @param onClick Called when the tile is tapped, or null when it is not clickable.
+ * @param content Tile content.
+ */
+@Composable
+fun Tile(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable () -> Unit) {
+    val border = BorderStroke(OutlineWidth, MaterialTheme.colorScheme.outline)
+    if (onClick == null) {
+        Surface(
+                color = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = TileShape,
+                border = border,
+                modifier = modifier,
+                content = content)
+    } else {
+        Surface(
+                onClick = onClick,
+                color = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.onSurface,
+                shape = TileShape,
+                border = border,
+                modifier = modifier,
+                content = content)
+    }
 }

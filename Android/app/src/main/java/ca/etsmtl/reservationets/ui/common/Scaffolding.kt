@@ -1,6 +1,7 @@
 package ca.etsmtl.reservationets.ui.common
 
 import ca.etsmtl.reservationets.R
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,6 +18,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -67,12 +69,12 @@ fun ScreenScaffold(
                 TopAppBar(
                         title = {
                             Column {
-                                Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(title, style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 if (breadcrumb.isNotEmpty()) {
                                     Text(
                                             text = path,
                                             style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            color = ReservationEtsTheme.extended.inkSoft,
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
                                             modifier = Modifier.semantics { contentDescription = pathDescription })
@@ -88,6 +90,9 @@ fun ScreenScaffold(
                                 }
                             }
                         },
+                        colors = TopAppBarDefaults.topAppBarColors(
+                                containerColor = MaterialTheme.colorScheme.background,
+                                scrolledContainerColor = MaterialTheme.colorScheme.background),
                         actions = actions)
             },
             content = content)

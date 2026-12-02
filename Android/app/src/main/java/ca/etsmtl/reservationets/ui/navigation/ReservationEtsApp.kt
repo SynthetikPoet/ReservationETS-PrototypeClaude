@@ -28,6 +28,12 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.dp
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -84,20 +90,32 @@ fun ReservationEtsApp(container: AppContainer) {
     val snapshot by container.campusRepository.snapshot.collectAsStateWithLifecycle()
     val currentTab = Tab.entries.firstOrNull { tab -> isInTab(backStackEntry?.destination, tab) } ?: Tab.HOME
 
+    val ruleColor = ReservationEtsTheme.extended.rule
     CompositionLocalProvider(LocalCampusClock provides container.campusRepository.clock) {
         Scaffold(
                 // each screen's top app bar handles the status bar itself
                 contentWindowInsets = WindowInsets(0, 0, 0, 0),
                 bottomBar = {
-                    NavigationBar {
+                    NavigationBar(
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            tonalElevation = 0.dp,
+                            modifier = Modifier.drawBehind {
+                                drawLine(ruleColor, Offset(0f, 0f), Offset(size.width, 0f), strokeWidth = 1.dp.toPx())
+                            }) {
                         for (tab in Tab.entries) {
                             val label = stringResource(tab.labelId)
                             val alertCount = snapshot.activeAlerts.size
                             val badgeDescription = stringResource(R.string.alerts_action_description, alertCount)
                             NavigationBarItem(
                                     selected = tab == currentTab,
+                                    colors = NavigationBarItemDefaults.colors(
+                                            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                                            selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                                            indicatorColor = MaterialTheme.colorScheme.primary,
+                                            unselectedIconColor = ReservationEtsTheme.extended.inkSoft,
+                                            unselectedTextColor = ReservationEtsTheme.extended.inkSoft),
                                     onClick = { selectTab(navController, tab, tab == currentTab) },
-                                    label = { Text(label) },
+                                    label = { Text(label, style = MaterialTheme.typography.labelLarge) },
                                     icon = {
                                         if (tab == Tab.ALERTS && alertCount > 0) {
                                             BadgedBox(badge = {

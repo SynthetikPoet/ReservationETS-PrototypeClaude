@@ -11,8 +11,9 @@ import ca.etsmtl.reservationets.domain.SearchResult
 import ca.etsmtl.reservationets.domain.model.Building
 import ca.etsmtl.reservationets.ui.common.AlertPill
 import ca.etsmtl.reservationets.ui.common.CampusMap
-import ca.etsmtl.reservationets.ui.common.CrowdingBar
-import ca.etsmtl.reservationets.ui.common.CrowdingIndicator
+import ca.etsmtl.reservationets.ui.common.CrowdingBadge
+import ca.etsmtl.reservationets.ui.common.SeatMeter
+import ca.etsmtl.reservationets.ui.common.Tile
 import ca.etsmtl.reservationets.ui.common.MAX_CONTENT_WIDTH
 import ca.etsmtl.reservationets.ui.common.MIN_TOUCH_TARGET
 import ca.etsmtl.reservationets.ui.common.RoomRow
@@ -27,8 +28,16 @@ import ca.etsmtl.reservationets.ui.common.noiseLabel
 import ca.etsmtl.reservationets.ui.common.roomCrowding
 import ca.etsmtl.reservationets.ui.common.shortStatus
 import ca.etsmtl.reservationets.ui.theme.AppTheme
+import ca.etsmtl.reservationets.ui.theme.OutlineWidth
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -95,6 +104,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 /** Rooms shown in the filter results before "Afficher les N salles". */
 private const val MATCHING_PREVIEW = 5
+
+/** Width of the crowding color bar on the left edge of a building tile. */
+private val CROWDING_BAR_WIDTH = 6.dp
 
 /** Width of the mini-map column on wide screens. */
 private val MAP_COLUMN_WIDTH = 340.dp
@@ -223,7 +235,8 @@ private fun SearchSection(
 
         if (query.isBlank())
             return@Column
-        Card(Modifier.fillMaxWidth()) {
+        Tile(Modifier.fillMaxWidth()) {
+          Column {
             if (results.isEmpty()) {
                 Text(
                         text = stringResource(R.string.search_no_result, query.trim()),
@@ -244,6 +257,7 @@ private fun SearchSection(
                             onClick = { onOpenBuilding(result.building.id) })
                 }
             }
+          }
         }
     }
 }
@@ -259,7 +273,7 @@ private fun SearchRow(title: String, subtitle: String, onClick: () -> Unit) {
                 .padding(horizontal = SCREEN_PADDING, vertical = 8.dp)) {
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.titleMedium)
-            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = ReservationEtsTheme.extended.inkSoft)
         }
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
     }
@@ -312,7 +326,7 @@ private fun FiltersSection(selection: FilterSelection, onChange: ((FilterSelecti
             if (selection.isOutlets) add(stringResource(R.string.filter_outlets_help, outletsNeeded))
         }
         for (line in explanations) {
-            Text(line, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(line, style = MaterialTheme.typography.bodySmall, color = ReservationEtsTheme.extended.inkSoft)
         }
         if (!selection.isEmpty) {
             TextButton(onClick = {
@@ -329,19 +343,32 @@ private fun FilterToggle(label: String, isSelected: Boolean, onClick: () -> Unit
     FilterChip(
             selected = isSelected,
             onClick = onClick,
-            label = { Text(label) },
+            label = { Text(label, style = MaterialTheme.typography.labelLarge) },
+            shape = CircleShape,
             leadingIcon = if (isSelected) {
                 { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
             } else {
                 null
             },
+            colors = FilterChipDefaults.filterChipColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    selectedContainerColor = MaterialTheme.colorScheme.secondary,
+                    selectedLabelColor = MaterialTheme.colorScheme.onSecondary,
+                    selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondary),
+            border = FilterChipDefaults.filterChipBorder(
+                    enabled = true,
+                    selected = isSelected,
+                    borderColor = MaterialTheme.colorScheme.outline,
+                    selectedBorderColor = MaterialTheme.colorScheme.secondary,
+                    borderWidth = OutlineWidth,
+                    selectedBorderWidth = OutlineWidth),
             modifier = Modifier.heightIn(min = MIN_TOUCH_TARGET))
 }
 
 @Composable
 private fun MatchingSection(rooms: List<RoomState>, snapshot: CampusSnapshot, onOpenRoom: (String) -> Unit) {
     var isExpanded by rememberSaveable { mutableStateOf(false) }
-    Card(Modifier.fillMaxWidth()) {
+    Tile(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
             SectionTitle(stringResource(R.string.matching_title))
             Text(
@@ -351,7 +378,7 @@ private fun MatchingSection(rooms: List<RoomState>, snapshot: CampusSnapshot, on
                 Text(
                         text = stringResource(R.string.matching_none),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = ReservationEtsTheme.extended.inkSoft,
                         modifier = Modifier.padding(top = 8.dp))
                 return@Column
             }
@@ -377,14 +404,14 @@ private fun MatchingSection(rooms: List<RoomState>, snapshot: CampusSnapshot, on
 private fun FavoritesSection(favorites: List<RoomState>, snapshot: CampusSnapshot, onOpenRoom: (String) -> Unit) {
     Column {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Filled.Favorite, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Icon(Icons.Filled.Favorite, contentDescription = null)
             SectionTitle(stringResource(R.string.favorites_title))
         }
         if (favorites.isEmpty()) {
             Text(
                     text = stringResource(R.string.favorites_empty),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    color = ReservationEtsTheme.extended.inkSoft)
             return@Column
         }
         LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -402,14 +429,14 @@ private fun FavoriteCard(state: RoomState, snapshot: CampusSnapshot, onClick: ()
     } else {
         AppTheme.statusColors.unavailable
     }
-    ElevatedCard(
+    Tile(
             onClick = onClick,
             modifier = Modifier
                 .width(200.dp)
                 .semantics(mergeDescendants = true) {}) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(state.room.id, style = MaterialTheme.typography.titleLarge)
-            Text(state.room.kindLabel, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(state.room.id, style = MaterialTheme.typography.headlineMedium)
+            Text(state.room.kindLabel, style = MaterialTheme.typography.bodySmall, color = ReservationEtsTheme.extended.inkSoft)
             StatusPill(shortStatus(state), colors.container, colors.onContainer)
             Text(
                     text = "${stringResource(R.string.plan_seats, state.freeSeats)} · ${noiseLabel(state.noiseLevel)}",
@@ -420,29 +447,47 @@ private fun FavoriteCard(state: RoomState, snapshot: CampusSnapshot, onClick: ()
 
 @Composable
 private fun BuildingCard(building: Building, summary: AreaSummary, hasFilters: Boolean, onClick: () -> Unit) {
-    ElevatedCard(
+    val barColor = AppTheme.crowdingColor(summary.crowding.level).accent
+    Tile(
             onClick = onClick,
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics(mergeDescendants = true) {}) {
-        Column(Modifier.padding(SCREEN_PADDING), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(building.name, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                AlertPill(summary.activeAlerts)
-            }
-            CrowdingIndicator(summary.crowding)
-            CrowdingBar(summary.crowding)
-            val countText = if (hasFilters) {
-                pluralStringResource(R.plurals.matching_rooms, summary.matchingCount, summary.matchingCount)
-            } else {
-                pluralStringResource(R.plurals.free_rooms, summary.matchingCount, summary.matchingCount)
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.height(IntrinsicSize.Min)) {
+            // the crowding color as a 6 dp bar on the left edge of the tile
+            Box(
+                    Modifier
+                        .width(CROWDING_BAR_WIDTH)
+                        .fillMaxHeight()
+                        .background(barColor))
+            Column(
+                    Modifier
+                        .weight(1f)
+                        .padding(SCREEN_PADDING),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    // the name beside it already says the letter, so screen readers skip it
+                    Text(
+                            text = building.shortName,
+                            style = MaterialTheme.typography.displayLarge,
+                            maxLines = 1,
+                            modifier = Modifier.clearAndSetSemantics {})
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(building.name, style = MaterialTheme.typography.titleMedium)
+                        CrowdingBadge(summary.crowding)
+                        AlertPill(summary.activeAlerts)
+                    }
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                }
+                SeatMeter(summary.crowding.ratio, summary.crowding.level)
+                val countText = if (hasFilters) {
+                    pluralStringResource(R.plurals.matching_rooms, summary.matchingCount, summary.matchingCount)
+                } else {
+                    pluralStringResource(R.plurals.free_rooms, summary.matchingCount, summary.matchingCount)
+                }
                 Text(
                         text = "$countText ${stringResource(R.string.rooms_out_of, summary.roomCount)}",
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.weight(1f))
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                        style = MaterialTheme.typography.headlineMedium)
             }
         }
     }
@@ -452,7 +497,7 @@ private fun BuildingCard(building: Building, summary: AreaSummary, hasFilters: B
 private fun MapSection(buildings: List<Pair<Building, AreaSummary>>, onOpenBuilding: (String) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Filled.LocationOn, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+            Icon(Icons.Filled.LocationOn, contentDescription = null)
             SectionTitle(stringResource(R.string.map_title))
         }
         Box(Modifier.widthIn(max = 480.dp)) {

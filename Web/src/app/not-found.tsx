@@ -14,7 +14,7 @@ export default function NotFound() {
             </p>
             <Link
                 href="/"
-                className="min-h-11 rounded-lg bg-action px-4 py-2.5 font-bold text-white hover:bg-action-strong"
+                className="min-h-11 rounded-tile bg-brand px-4 py-2.5 font-bold text-paper hover:opacity-90"
             >
                 Retour à l&apos;accueil
             </Link>

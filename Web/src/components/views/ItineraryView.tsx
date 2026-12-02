@@ -45,13 +45,15 @@ export function ItineraryView({ roomId }: { roomId: string }) {
 
     const alerts = state === null ? [] : activeAlertsAt(CAMPUS.alerts, state.clock, building.id, floor.floor);
 
+    const lastIndex = itinerary.steps.length - 1;
+
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
             <Breadcrumbs items={placeCrumbs(building, floor, room, "Itinéraire")} />
 
-            <header>
-                <h1 className="text-3xl font-extrabold tracking-tight">Itinéraire vers {room.id}</h1>
-                <p className="text-muted">
+            <header className="flex flex-col gap-1">
+                <h1 className="text-[28px] font-bold sm:text-[44px]">Itinéraire vers {room.id}</h1>
+                <p className="text-ink-soft">
                     {building.name}, {floor.label}. Ce plan montre le chemin ; il ne réserve pas la salle.
                 </p>
             </header>
@@ -64,42 +66,44 @@ export function ItineraryView({ roomId }: { roomId: string }) {
                 </section>
             )}
 
-            <div className="grid gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
-                <section aria-labelledby="steps-title" className="flex flex-col gap-2">
-                    <h2 id="steps-title" className="text-xl font-bold">
+            <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
+                <section aria-labelledby="steps-title" className="flex flex-col gap-3">
+                    <h2 id="steps-title" className="text-[28px] font-bold">
                         Étapes
                     </h2>
+                    {/* a transit line: one route-colored rail, one stop per step, the last stop is the room */}
                     <ol className="flex flex-col">
-                        {itinerary.steps.map((step, index) => (
-                            <li key={step} className="relative flex gap-3 pb-4 last:pb-0">
-                                {index < itinerary.steps.length - 1 && (
+                        {itinerary.steps.map((step, index) => {
+                            const isLast = index === lastIndex;
+                            return (
+                                <li key={step} className="relative flex gap-4 pb-6 last:pb-0">
+                                    {!isLast && (
+                                        <span
+                                            aria-hidden="true"
+                                            className="absolute top-9 bottom-0 left-[14px] w-1 bg-route"
+                                        />
+                                    )}
                                     <span
                                         aria-hidden="true"
-                                        className="absolute top-9 bottom-0 left-[17px] w-0.5 bg-line"
-                                    />
-                                )}
-                                <span
-                                    aria-hidden="true"
-                                    className={`relative flex size-9 shrink-0 items-center justify-center rounded-full text-lg font-black [font-stretch:75%] ${
-                                        index === itinerary.steps.length - 1
-                                            ? "bg-action text-white"
-                                            : "bg-ink text-white"
-                                    }`}
-                                >
-                                    {index + 1}
-                                </span>
-                                <p className="pt-1.5">{step}</p>
-                            </li>
-                        ))}
+                                        className={`relative flex size-8 shrink-0 items-center justify-center rounded-full border-[3px] border-route font-display text-lg leading-none font-bold ${
+                                            isLast ? "bg-route text-paper" : "bg-surface text-ink"
+                                        }`}
+                                    >
+                                        {index + 1}
+                                    </span>
+                                    <p className={`pt-0.5 ${isLast ? "font-semibold" : ""}`}>{step}</p>
+                                </li>
+                            );
+                        })}
                     </ol>
                 </section>
 
-                <section aria-labelledby="route-plan-title" className="flex flex-col gap-2">
-                    <h2 id="route-plan-title" className="text-xl font-bold">
+                <section aria-labelledby="route-plan-title" className="flex flex-col gap-3">
+                    <h2 id="route-plan-title" className="text-[28px] font-bold">
                         Sur le plan du {floor.label}
                     </h2>
                     {statuses === null ? (
-                        <div className="aspect-[16/10] animate-pulse rounded-xl bg-surface" />
+                        <div className="aspect-[16/10] animate-pulse rounded-tile bg-rule" />
                     ) : (
                         <FloorPlan
                             floor={floor}
@@ -118,7 +122,7 @@ export function ItineraryView({ roomId }: { roomId: string }) {
             {room.reservable && (
                 <Link
                     href={`${roomHref(room)}/reserver`}
-                    className="flex min-h-12 items-center justify-center gap-2 self-start rounded-xl bg-action px-5 font-bold text-white hover:bg-action-strong"
+                    className="flex min-h-12 items-center justify-center gap-2 self-start rounded-tile bg-brand px-5 font-semibold text-paper hover:opacity-90"
                 >
                     <CalendarPlus aria-hidden="true" className="size-5" />
                     Réserver cette salle

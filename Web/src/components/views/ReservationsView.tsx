@@ -49,39 +49,43 @@ function ReservationItem({
 
     return (
         <li
-            className={`rounded-2xl border bg-surface p-4 ${isOngoing ? "border-calm" : "border-line"} ${isPast ? "opacity-70" : ""}`}
+            className={`rounded-tile border-[1.5px] border-ink border-l-[6px] bg-surface p-4 ${
+                isOngoing ? "border-l-calm" : isPast ? "border-l-rule" : "border-l-route"
+            } ${isPast ? "opacity-70" : ""}`}
         >
             <div className="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                    <p className="text-2xl font-black tracking-wide [font-stretch:75%]">{reservation.id}</p>
-                    <p className="text-lg font-bold">
-                        {room === null ? (
-                            reservation.roomId
-                        ) : (
-                            <Link href={`/salle/${room.id}`} className="text-action underline-offset-4 hover:underline">
-                                {room.id}
-                            </Link>
-                        )}
-                        {building !== null && <span className="font-normal text-muted">, {building.name}</span>}
-                    </p>
-                </div>
+                <p className="font-display text-[44px] leading-none font-bold">
+                    {room === null ? (
+                        reservation.roomId
+                    ) : (
+                        <Link href={`/salle/${room.id}`} className="underline-offset-4 hover:underline">
+                            {room.id}
+                        </Link>
+                    )}
+                </p>
                 <span
-                    className={`rounded-full px-2.5 py-1 text-sm font-semibold ${
+                    className={`rounded-full border-[1.5px] px-2.5 py-0.5 text-sm font-semibold ${
                         isOngoing
-                            ? "bg-calm-soft text-calm"
+                            ? "border-calm bg-calm/15"
                             : isPast
-                              ? "bg-closed-soft text-ink"
-                              : "bg-action-soft text-action"
+                              ? "border-ink-soft bg-rule/40"
+                              : "border-route bg-route/10"
                     }`}
                 >
                     {isOngoing ? "En cours" : isPast ? "Terminée" : "À venir"}
                 </span>
             </div>
+            {building !== null && <p className="text-ink-soft">{building.name}</p>}
+            <p className="mt-2 font-display text-[28px] leading-none font-semibold">
+                {formatClock(reservation.start)} – {formatClock(reservation.end)}
+            </p>
             <p className="mt-1 first-letter:uppercase">{formatDateKey(reservation.dateKey)}</p>
-            <p>
-                {formatClock(reservation.start)} – {formatClock(reservation.end)} (
-                {formatDuration(reservation.end - reservation.start)}), {reservation.people}{" "}
+            <p className="text-ink-soft">
+                {formatDuration(reservation.end - reservation.start)}, {reservation.people}{" "}
                 {reservation.people > 1 ? "personnes" : "personne"}
+            </p>
+            <p className="mt-2 border-t border-dashed border-ink-soft pt-2 text-sm text-ink-soft">
+                Numéro <span className="font-display text-xl font-bold tracking-wide text-ink">{reservation.id}</span>
             </p>
 
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -89,7 +93,7 @@ function ReservationItem({
                     <button
                         type="button"
                         onClick={() => setIsConfirming(true)}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line px-3 font-medium hover:border-full hover:text-full"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-tile border-[1.5px] border-ink px-3 font-medium hover:bg-full/15"
                     >
                         <Trash2 aria-hidden="true" className="size-4" />
                         {isPast ? "Retirer de la liste" : "Annuler la réservation"}
@@ -100,14 +104,14 @@ function ReservationItem({
                         <button
                             type="button"
                             onClick={() => campusActions().cancelReservation(reservation.id)}
-                            className="min-h-11 rounded-lg bg-full px-4 font-bold text-white"
+                            className="min-h-11 rounded-tile border-[1.5px] border-ink bg-full px-4 font-semibold text-paper"
                         >
                             Oui, annuler
                         </button>
                         <button
                             type="button"
                             onClick={() => setIsConfirming(false)}
-                            className="min-h-11 rounded-lg border border-line px-4 font-medium hover:border-action"
+                            className="min-h-11 rounded-tile border-[1.5px] border-ink px-4 font-medium hover:bg-route-soft"
                         >
                             Non, garder
                         </button>
@@ -130,27 +134,27 @@ export function ReservationsView() {
     const past = clock === null ? [] : sorted.filter((reservation) => isReservationPast(reservation, clock));
 
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-6">
             <Breadcrumbs
                 items={[
                     { label: "Accueil", href: "/" },
                     { label: "Mes réservations", href: null },
                 ]}
             />
-            <h1 className="text-3xl font-extrabold tracking-tight">Mes réservations</h1>
+            <h1 className="text-[28px] font-bold sm:text-[44px]">Mes réservations</h1>
 
-            {clock === null && <div className="h-32 animate-pulse rounded-2xl bg-surface" />}
+            {clock === null && <div className="h-32 animate-pulse rounded-tile bg-rule" />}
 
             {clock !== null && sorted.length === 0 && (
-                <div className="flex flex-col items-start gap-3 rounded-2xl border border-dashed border-line p-5">
-                    <CalendarX aria-hidden="true" className="size-8 text-muted" />
+                <div className="flex flex-col items-start gap-3 rounded-tile border-[1.5px] border-dashed border-ink-soft p-5">
+                    <CalendarX aria-hidden="true" className="size-8 text-ink-soft" />
                     <p className="text-lg font-semibold">Aucune réservation pour l&apos;instant.</p>
-                    <p className="text-muted">
+                    <p className="text-ink-soft">
                         Choisissez une salle réservable depuis l&apos;accueil, puis touchez « Réserver ».
                     </p>
                     <Link
                         href="/"
-                        className="min-h-11 rounded-lg bg-action px-4 py-2.5 font-bold text-white hover:bg-action-strong"
+                        className="inline-flex min-h-11 items-center rounded-tile bg-brand px-4 font-semibold text-paper hover:opacity-90"
                     >
                         Trouver une salle
                     </Link>
@@ -159,10 +163,10 @@ export function ReservationsView() {
 
             {clock !== null && upcoming.length > 0 && (
                 <section aria-labelledby="upcoming-title" className="flex flex-col gap-2">
-                    <h2 id="upcoming-title" className="text-xl font-bold">
+                    <h2 id="upcoming-title" className="text-[28px] font-bold">
                         À venir et en cours
                     </h2>
-                    <ul className="grid gap-2 md:grid-cols-2">
+                    <ul className="grid gap-3 md:grid-cols-2">
                         {upcoming.map((reservation) => (
                             <ReservationItem
                                 key={reservation.id}
@@ -177,10 +181,10 @@ export function ReservationsView() {
 
             {clock !== null && past.length > 0 && (
                 <section aria-labelledby="past-title" className="flex flex-col gap-2">
-                    <h2 id="past-title" className="text-xl font-bold">
+                    <h2 id="past-title" className="text-[28px] font-bold">
                         Terminées
                     </h2>
-                    <ul className="grid gap-2 md:grid-cols-2">
+                    <ul className="grid gap-3 md:grid-cols-2">
                         {past.map((reservation) => (
                             <ReservationItem key={reservation.id} reservation={reservation} clock={clock} isPast />
                         ))}

@@ -67,7 +67,7 @@ export function SearchBox() {
             </label>
             <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted"
+                className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-ink-soft"
             />
             <input
                 id={`${listId}-input`}
@@ -85,17 +85,17 @@ export function SearchBox() {
                     setActiveIndex(0);
                 }}
                 onKeyDown={onKeyDown}
-                className="h-13 w-full rounded-xl border border-line bg-surface pr-4 pl-12 text-base placeholder:text-muted/80 focus:border-action"
+                className="h-13 w-full rounded-[2px] border-[1.5px] border-ink bg-surface pr-4 pl-12 text-base placeholder:text-ink-soft"
             />
             {isOpen && (
                 <ul
                     id={listId}
                     role="listbox"
                     aria-label="Résultats"
-                    className="absolute inset-x-0 top-full z-20 mt-1 max-h-96 overflow-auto rounded-xl border border-line bg-surface p-1 shadow-lg shadow-ink/10"
+                    className="absolute inset-x-0 top-full z-20 mt-1 max-h-96 overflow-auto rounded-[2px] border-[1.5px] border-ink bg-surface p-1"
                 >
                     {results.length === 0 && (
-                        <li className="px-3 py-3 text-sm text-muted">
+                        <li className="px-3 py-3 text-sm text-ink-soft">
                             Aucune salle ne correspond. Essayez un numéro comme 2504 ou un pavillon comme « B ».
                         </li>
                     )}
@@ -108,23 +108,23 @@ export function SearchBox() {
                             onMouseDown={(event) => event.preventDefault()}
                             onClick={() => go(result)}
                             onMouseEnter={() => setActiveIndex(index)}
-                            className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 py-2 ${
-                                index === activeIndex ? "bg-action-soft" : ""
+                            className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-[2px] px-3 py-2 ${
+                                index === activeIndex ? "bg-route-soft" : ""
                             }`}
                         >
                             {result.kind === "room" ? (
                                 <>
-                                    <DoorOpen aria-hidden="true" className="size-5 shrink-0 text-muted" />
-                                    <span className="font-bold [font-stretch:85%]">{result.room.id}</span>
-                                    <span className="truncate text-sm text-muted">
+                                    <DoorOpen aria-hidden="true" className="size-5 shrink-0 text-ink-soft" />
+                                    <span className="font-display text-xl leading-none font-semibold">{result.room.id}</span>
+                                    <span className="truncate text-sm text-ink-soft">
                                         {result.room.kindLabel}, {result.building.name}
                                     </span>
                                 </>
                             ) : (
                                 <>
-                                    <Building2 aria-hidden="true" className="size-5 shrink-0 text-muted" />
-                                    <span className="font-bold">{result.building.name}</span>
-                                    <span className="text-sm text-muted">{result.building.floors.length} étages</span>
+                                    <Building2 aria-hidden="true" className="size-5 shrink-0 text-ink-soft" />
+                                    <span className="font-semibold">{result.building.name}</span>
+                                    <span className="text-sm text-ink-soft">{result.building.floors.length} étages</span>
                                 </>
                             )}
                         </li>

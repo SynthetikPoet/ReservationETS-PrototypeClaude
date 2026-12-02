@@ -9,6 +9,7 @@
 import { Bell, CalendarCheck, RefreshCw } from "lucide-react";
 import Link from "next/link";
 
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { relevantAlerts, isAlertActive } from "@/domain/alerts";
 import { CAMPUS } from "@/domain/campus";
 import { isReservationPast } from "@/domain/reservation";
@@ -38,24 +39,27 @@ export function AppHeader() {
     const updatedMinutes = clock === null ? 0 : clock.minutes - elapsedMs / MS_PER_MINUTE;
 
     return (
-        <header className="sticky top-0 z-30 border-b border-ink/10 bg-ink text-white">
-            <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:px-6">
+        <header className="app-bar sticky top-0 z-30 border-b-[1.5px] border-rule bg-ink text-paper">
+            <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-0 px-4 py-1 sm:px-6">
                 <Link
                     href="/"
-                    className="mr-auto flex items-baseline gap-1 rounded py-1.5"
+                    className="mr-auto flex min-h-11 items-center gap-2"
                     aria-label="ReservationETS, accueil"
                 >
-                    <span className="text-2xl leading-none font-black tracking-tight [font-stretch:75%]">
-                        Reservation
+                    <span
+                        aria-hidden="true"
+                        className="flex size-8 items-center justify-center bg-brand font-display text-xl leading-none font-bold text-surface"
+                    >
+                        É
                     </span>
-                    <span className="rounded-sm bg-white px-1 text-2xl leading-none font-black text-ink [font-stretch:75%]">
-                        ÉTS
+                    <span className="font-display text-2xl leading-none font-bold">
+                        Reservation<span className="text-brand">ÉTS</span>
                     </span>
                 </Link>
 
                 <Link
                     href="/alertes"
-                    className="relative inline-flex min-h-11 items-center gap-2 rounded-lg px-3 hover:bg-white/10"
+                    className="relative inline-flex min-h-11 items-center gap-2 px-3 hover:bg-paper/15"
                     aria-label={
                         activeAlertCount === null
                             ? "Alertes"
@@ -65,14 +69,14 @@ export function AppHeader() {
                     <Bell aria-hidden="true" className="size-5" />
                     <span className="hidden sm:inline">Alertes</span>
                     {activeAlertCount !== null && activeAlertCount > 0 && (
-                        <span className="min-w-5 rounded-full bg-moderate-mark px-1.5 text-center text-xs font-bold text-ink">
+                        <span className="min-w-5 rounded-full bg-busy px-1.5 text-center text-xs font-semibold text-busy-text">
                             {activeAlertCount}
                         </span>
                     )}
                 </Link>
                 <Link
                     href="/reservations"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 hover:bg-white/10"
+                    className="inline-flex min-h-11 items-center gap-2 px-3 hover:bg-paper/15"
                     aria-label={
                         reservationCount === null ? "Mes réservations" : `Mes réservations : ${reservationCount}`
                     }
@@ -80,16 +84,16 @@ export function AppHeader() {
                     <CalendarCheck aria-hidden="true" className="size-5" />
                     <span className="hidden sm:inline">Mes réservations</span>
                     {reservationCount !== null && reservationCount > 0 && (
-                        <span className="min-w-5 rounded-full bg-white px-1.5 text-center text-xs font-bold text-ink">
+                        <span className="min-w-5 rounded-full bg-paper px-1.5 text-center text-xs font-semibold text-ink">
                             {reservationCount}
                         </span>
                     )}
                 </Link>
             </div>
 
-            <div className="border-t border-white/10 bg-[#17232c]">
+            <div className="border-t border-paper/20">
                 <div
-                    className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-1.5 text-sm text-white/85 sm:px-6"
+                    className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-1 text-sm sm:px-6"
                     aria-live="polite"
                 >
                     {live === null || clock === null ? (
@@ -97,20 +101,20 @@ export function AppHeader() {
                     ) : (
                         <>
                             <span className="flex items-center gap-2">
-                                <span aria-hidden="true" className="live-dot size-2 rounded-full bg-[#5fd39a]" />
+                                <span aria-hidden="true" className="live-dot size-2 rounded-full bg-calm" />
                                 Mis à jour à {formatClock(updatedMinutes)} ({formatElapsed(elapsedMs)})
                             </span>
                             <button
                                 type="button"
                                 onClick={() => campusActions().refresh()}
-                                className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-white/25 px-2.5 font-medium text-white hover:bg-white/10"
+                                className="inline-flex min-h-11 items-center gap-1.5 px-2.5 font-medium hover:bg-paper/15"
                             >
                                 <RefreshCw aria-hidden="true" className="size-4" />
                                 Actualiser
                             </button>
                             {clock.isDemo && (
                                 <span
-                                    className="ml-auto rounded-md bg-moderate-mark px-2 py-0.5 font-semibold text-ink"
+                                    className="rounded-full bg-busy px-3 py-0.5 font-semibold text-busy-text"
                                     title="Le campus est fermé en ce moment : l'app simule une journée de semaine."
                                 >
                                     Mode démo : {dayName(clock.day).toLowerCase()} {formatClock(clock.minutes)}
@@ -118,6 +122,9 @@ export function AppHeader() {
                             )}
                         </>
                     )}
+                    <div className="ml-auto">
+                        <ThemeToggle />
+                    </div>
                 </div>
             </div>
         </header>

@@ -14,18 +14,23 @@ import ca.etsmtl.reservationets.ui.common.ScreenScaffold
 import ca.etsmtl.reservationets.ui.common.SectionTitle
 import ca.etsmtl.reservationets.ui.common.WIDE_LAYOUT_MIN_WIDTH
 import ca.etsmtl.reservationets.ui.common.severityIcon
-import ca.etsmtl.reservationets.ui.theme.AppTheme
+import ca.etsmtl.reservationets.ui.theme.ReservationEtsTheme
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -38,20 +43,28 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 
-/** Diameter of the step number bubble. */
-private val STEP_BUBBLE_SIZE = 36.dp
+/** Diameter of a stop on the transit line. */
+private val STOP_SIZE = 32.dp
+
+/** Width of the column that holds the line and its stops. */
+private val STOP_COLUMN_WIDTH = 36.dp
+
+/** Thickness of the route line and of the stops' outline. */
+private val LINE_WIDTH = 4.dp
 
 /**
- * Shows the way from the building entrance to a room: numbered steps and the floor plan with the route.
+ * Shows the way from the building entrance to a room: the steps as a transit line, then the floor plan with the route.
  * @param container The repositories.
  * @param roomId The destination.
  * @param onBack Goes back.
@@ -82,8 +95,8 @@ fun ItineraryScreen(container: AppContainer, roomId: String, onBack: () -> Unit)
         val planDescription = stringResource(R.string.itinerary_plan_description, floor.label, roomId, side)
 
         val steps: @Composable () -> Unit = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                itinerary.steps.forEachIndexed { index, step -> StepRow(index + 1, step) }
+            Column {
+                itinerary.steps.forEachIndexed { index, step -> StepRow(index + 1, itinerary.steps.size, step) }
             }
         }
         val plan: @Composable () -> Unit = {
@@ -128,42 +141,61 @@ fun ItineraryScreen(container: AppContainer, roomId: String, onBack: () -> Unit)
 }
 
 @Composable
-private fun StepRow(number: Int, step: ItineraryStep) {
+private fun StepRow(number: Int, count: Int, step: ItineraryStep) {
+    val tokens = ReservationEtsTheme.extended
     val stepLabel = stringResource(R.string.step_number, number)
     val text = stepText(step)
-    val bubbleColor = if (step is ItineraryStep.Notice) {
-        AppTheme.severityColor(step.alert.severity)
-    } else {
-        null
-    }
+    val isFirst = number == 1
+    val isLast = number == count
+    val lineColor = tokens.route
+    val paper = MaterialTheme.colorScheme.surface
 
+    // transit line: one vertical route line through every stop; the last stop is the destination (filled)
     Row(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .fillMaxWidth()
+                .height(IntrinsicSize.Min)
                 .clearAndSetSemantics { contentDescription = "$stepLabel. $text" }) {
         Box(
-                contentAlignment = Alignment.Center,
+                contentAlignment = Alignment.TopCenter,
                 modifier = Modifier
-                    .size(STEP_BUBBLE_SIZE)
-                    .clip(CircleShape)
-                    .background(bubbleColor?.container ?: MaterialTheme.colorScheme.primary)) {
-            if (step is ItineraryStep.Notice) {
-                Icon(
-                        severityIcon(step.alert.severity),
-                        contentDescription = null,
-                        tint = bubbleColor?.accent ?: MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(20.dp))
-            } else {
-                Text(
-                        text = number.toString(),
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold)
+                    .width(STOP_COLUMN_WIDTH)
+                    .fillMaxHeight()
+                    .drawBehind {
+                        val x = size.width / 2
+                        val stopY = STOP_SIZE.toPx() / 2
+                        val width = LINE_WIDTH.toPx()
+                        if (!isFirst) drawLine(lineColor, Offset(x, 0f), Offset(x, stopY), strokeWidth = width)
+                        if (!isLast) drawLine(lineColor, Offset(x, stopY), Offset(x, size.height), strokeWidth = width)
+                    }) {
+            Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(STOP_SIZE)
+                        .clip(CircleShape)
+                        .background(if (isLast) tokens.route else paper)
+                        .border(LINE_WIDTH, tokens.route, CircleShape)) {
+                if (step is ItineraryStep.Notice) {
+                    Icon(
+                            severityIcon(step.alert.severity),
+                            contentDescription = null,
+                            tint = if (isLast) paper else tokens.ink,
+                            modifier = Modifier.size(18.dp))
+                } else {
+                    Text(
+                            text = number.toString(),
+                            color = if (isLast) paper else tokens.ink,
+                            style = MaterialTheme.typography.titleLarge.copy(fontSize = 18.sp))
+                }
             }
         }
-        Text(text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+        Text(
+                text = text,
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(top = 4.dp, bottom = if (isLast) 0.dp else 20.dp))
     }
 }
 

@@ -1,14 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Barlow, Barlow_Condensed } from "next/font/google";
 
 import { AppHeader } from "@/components/AppHeader";
+import { THEME_INIT_SCRIPT } from "@/components/ui/ThemeToggle";
 import "./globals.css";
 
-/** One family at two widths: condensed for room numbers and figures, normal for reading. */
-const archivo = Archivo({
-    variable: "--font-archivo",
+/** Barlow Condensed for building letters, big numbers and titles (DESIGN.md). */
+const barlowCondensed = Barlow_Condensed({
+    variable: "--font-barlow-condensed",
     subsets: ["latin"],
-    axes: ["wdth"],
+    weight: ["600", "700"],
+    display: "swap",
+});
+
+/** Barlow for everything else. */
+const barlow = Barlow({
+    variable: "--font-barlow",
+    subsets: ["latin"],
+    weight: ["400", "500", "600"],
+    display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -17,7 +27,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: "#1d2b36",
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#12202e" },
+        { media: "(prefers-color-scheme: dark)", color: "#e8eef5" },
+    ],
 };
 
 /**
@@ -27,11 +40,18 @@ export const viewport: Viewport = {
  */
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html lang="fr-CA" className={`${archivo.variable} antialiased`}>
-            <body className="min-h-dvh">
+        <html
+            lang="fr-CA"
+            suppressHydrationWarning
+            className={`${barlowCondensed.variable} ${barlow.variable} antialiased`}
+        >
+            <head>
+                <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+            </head>
+            <body className="min-h-dvh font-sans">
                 <a
                     href="#contenu"
-                    className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-surface focus:px-4 focus:py-3"
+                    className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-surface focus:px-4 focus:py-3"
                 >
                     Aller au contenu
                 </a>
