@@ -65,6 +65,9 @@ data class ReserveUiState(
 /**
  * Responsibility: run the simulated reservation form: offer only valid slots and durations, warn about an
  * overlapping reservation, then save the reservation.
+ *
+ * Patterns: ViewModel of the MVVM pattern (the screen is the View, the repositories are the Model), and
+ * observer of the Observer pattern: it collects the repositories' flows and publishes its own StateFlow.
  * @param container The repositories.
  * @param roomId The room to book.
  */

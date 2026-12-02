@@ -1,8 +1,8 @@
 package ca.etsmtl.reservationets.domain
 
 /**
- * Responsibility: Strategy of the home-screen filters. One class per filter; a room is shown when it is
- * available and every selected strategy accepts it.
+ * Responsibility: strategy interface of the Strategy pattern for the home-screen filters. One class per
+ * filter; a room is shown when it is available and every selected strategy accepts it.
  */
 interface RoomFilter {
     /**
@@ -66,7 +66,7 @@ data class FilterSelection(
 }
 
 /**
- * Responsibility: build the filter strategies of a selection and apply them.
+ * Responsibility: context of the Strategy pattern: build the filter strategies of a selection and apply them.
  */
 object RoomFilters {
     /** Smallest team the "En équipe" stepper accepts. */

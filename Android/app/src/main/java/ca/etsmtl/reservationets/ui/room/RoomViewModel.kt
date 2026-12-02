@@ -38,6 +38,9 @@ data class RoomUiState(
 
 /**
  * Responsibility: prepare the room screen and toggle the room as a favorite.
+ *
+ * Patterns: ViewModel of the MVVM pattern (the screen is the View, the repositories are the Model), and
+ * observer of the Observer pattern: it collects the repositories' flows and publishes its own StateFlow.
  * @param container The repositories.
  * @param roomId The room shown.
  */

@@ -36,6 +36,9 @@ data class FloorUiState(
 
 /**
  * Responsibility: prepare the floor screen (plan and room list) from the live campus.
+ *
+ * Patterns: ViewModel of the MVVM pattern (the screen is the View, the repositories are the Model), and
+ * observer of the Observer pattern: it collects the repositories' flows and publishes its own StateFlow.
  * @param container The repositories.
  * @param buildingId The building.
  * @param floorNumber The floor.

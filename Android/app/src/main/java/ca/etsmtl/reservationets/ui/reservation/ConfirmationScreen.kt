@@ -70,6 +70,8 @@ fun ConfirmationScreen(
         onItinerary: (String) -> Unit,
         onReservations: () -> Unit,
         onHome: () -> Unit) {
+    // Factory Method pattern: the lambda is the ViewModelProvider.Factory; it runs only when this screen
+    // has no ViewModel yet, so the state survives a rotation. MVVM: this composable is the View.
     val viewModel: ReservationsViewModel = viewModel { ReservationsViewModel(container) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val item = state.find(code)

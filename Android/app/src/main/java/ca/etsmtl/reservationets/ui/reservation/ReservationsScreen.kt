@@ -59,6 +59,8 @@ private val LIST_MAX_WIDTH = 720.dp
  */
 @Composable
 fun ReservationsScreen(container: AppContainer, onOpenRoom: (String) -> Unit) {
+    // Factory Method pattern: the lambda is the ViewModelProvider.Factory; it runs only when this screen
+    // has no ViewModel yet, so the state survives a rotation. MVVM: this composable is the View.
     val viewModel: ReservationsViewModel = viewModel { ReservationsViewModel(container) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var codeToCancel by rememberSaveable { mutableStateOf<String?>(null) }

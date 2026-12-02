@@ -2,6 +2,9 @@
 
 /**
  * Responsibility: React hooks that observe the campus store and derive the room rules' input from it.
+ *
+ * Observer side of the Observer pattern: `useSyncExternalStore` subscribes each component to the store
+ * and re-renders it when the store notifies.
  * @module
  */
 

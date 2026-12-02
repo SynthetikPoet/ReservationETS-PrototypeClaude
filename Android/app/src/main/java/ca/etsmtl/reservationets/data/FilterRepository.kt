@@ -10,7 +10,8 @@ import kotlinx.coroutines.flow.update
 
 /**
  * Responsibility: hold the filter chips selected on the home screen, so the building and floor screens can
- * mark the rooms that match them too.
+ * mark the rooms that match them too. Subject of the Observer pattern (through StateFlow): the home, building
+ * and floor ViewModels observe the selection.
  * @param defaultTeamSize Team size proposed by "En équipe" (rules.defaultTeamSize).
  */
 class FilterRepository(defaultTeamSize: Int) {

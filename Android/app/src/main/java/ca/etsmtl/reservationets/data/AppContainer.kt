@@ -14,8 +14,11 @@ import kotlinx.coroutines.SupervisorJob
 private val Context.userDataStore: DataStore<Preferences> by preferencesDataStore(name = "reservation_ets_user")
 
 /**
- * Responsibility: create the app's single repositories once and hand them to the ViewModels (manual
- * dependency injection; the Application owns the only instance).
+ * Responsibility: container of the Dependency Injection pattern (manual, no library): create the app's
+ * single repositories once and hand them to the ViewModels through their constructors.
+ *
+ * Not a Singleton on purpose: the Application owns the only instance and passes it down, so tests can
+ * build their own (Dependency Injection is not in the refactoring.guru catalog).
  * @param context The application context.
  */
 class AppContainer(context: Context) {

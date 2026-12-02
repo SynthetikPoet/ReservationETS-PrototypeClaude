@@ -58,6 +58,8 @@ private val STEP_BUBBLE_SIZE = 36.dp
  */
 @Composable
 fun ItineraryScreen(container: AppContainer, roomId: String, onBack: () -> Unit) {
+    // Factory Method pattern: the lambda is the ViewModelProvider.Factory; it runs only when this screen
+    // has no ViewModel yet, so the state survives a rotation. MVVM: this composable is the View.
     val viewModel: ItineraryViewModel = viewModel { ItineraryViewModel(container, roomId) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val itinerary = state.itinerary

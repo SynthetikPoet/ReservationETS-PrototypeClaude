@@ -16,8 +16,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Responsibility: subject of the live data (Observer through StateFlow). Every liveRefreshSeconds, or when
- * the user taps refresh, it lets occupants drift and publishes a new campus snapshot.
+ * Responsibility: subject of the Observer pattern for the live data (through StateFlow) and Repository of the
+ * campus data. Every liveRefreshSeconds, or when the user taps refresh, it lets occupants drift and publishes
+ * a new campus snapshot to its observers (the ViewModels).
  *
  * The ticker only runs while a screen collects the snapshot, so nothing drifts in the background.
  * @param campus The static data.

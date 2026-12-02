@@ -48,6 +48,9 @@ data class ReservationsUiState(
 
 /**
  * Responsibility: list the user's reservations with their status, and cancel them.
+ *
+ * Patterns: ViewModel of the MVVM pattern (the screen is the View, the repositories are the Model), and
+ * observer of the Observer pattern: it collects the repositories' flows and publishes its own StateFlow.
  * @param container The repositories.
  */
 class ReservationsViewModel(private val container: AppContainer) : ViewModel() {

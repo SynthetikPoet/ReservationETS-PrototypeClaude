@@ -36,6 +36,9 @@ private val LIST_MAX_WIDTH = 720.dp
 
 /**
  * Responsibility: give the alert screen the live snapshot (its alerts are already sorted by severity).
+ *
+ * Patterns: ViewModel of the MVVM pattern (the screen is the View, the repositories are the Model), and
+ * observer of the Observer pattern: it collects the repositories' flows and publishes its own StateFlow.
  * @param container The repositories.
  */
 class AlertsViewModel(private val container: AppContainer) : ViewModel() {
@@ -58,6 +61,8 @@ class AlertsViewModel(private val container: AppContainer) : ViewModel() {
  */
 @Composable
 fun AlertsScreen(container: AppContainer, onOpenPlace: (String, Int?) -> Unit) {
+    // Factory Method pattern: the lambda is the ViewModelProvider.Factory; it runs only when this screen
+    // has no ViewModel yet, so the state survives a rotation. MVVM: this composable is the View.
     val viewModel: AlertsViewModel = viewModel { AlertsViewModel(container) }
     val snapshot by viewModel.snapshot.collectAsStateWithLifecycle()
 

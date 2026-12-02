@@ -137,7 +137,7 @@ export function buildRoomFilters(selection: FilterSelection): RoomFilter[] {
 }
 
 /**
- * Keeps the available rooms that pass every filter.
+ * Keeps the available rooms that pass every filter (context of the Strategy pattern).
  * @param statuses The rooms' statuses.
  * @param filters The strategies to apply (all must match).
  * @returns The matching statuses.

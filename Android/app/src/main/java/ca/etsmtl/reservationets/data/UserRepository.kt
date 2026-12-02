@@ -11,7 +11,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 /**
- * Responsibility: keep the user's favorite rooms and reservations on the device (DataStore).
+ * Responsibility: Repository pattern over DataStore: keep the user's favorite rooms and reservations on the
+ * device. Subject of the Observer pattern (through Flow): DataStore emits again after every edit.
  * @param dataStore The preferences store.
  */
 class UserRepository(private val dataStore: DataStore<Preferences>) {

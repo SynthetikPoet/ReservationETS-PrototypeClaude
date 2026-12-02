@@ -9,6 +9,9 @@ import java.time.LocalDateTime
 
 /**
  * Responsibility: the whole campus at one moment: every room state plus the alerts of that moment.
+ *
+ * Its summarize methods are a Facade (Facade pattern): one call runs AlertRules, RoomFilters and Crowding
+ * in order for a building or a floor.
  * @property campus The static data.
  * @property now The campus time of this snapshot (also the "Mis à jour à" time).
  * @property isDemo Whether `now` is a demo time.

@@ -2,7 +2,7 @@
  * Responsibility: subject of the Observer pattern for the client: holds the simulated clock, the
  * live feed, favorites, reservations and the home filters, and notifies React when they change.
  *
- * It is a lazy singleton, created on the first client read. The server always sees
+ * It is a lazy Singleton (Singleton pattern), created on the first client read. The server always sees
  * `SERVER_SNAPSHOT` (not ready), so time-dependent values are only computed in the browser and
  * hydration never mismatches.
  * @module
@@ -81,7 +81,10 @@ function writeStored(key: string, value: unknown): void {
     }
 }
 
-/** The store. Use `getCampusStore()`; there is one per browser tab. */
+/**
+ * The store: subject of the Observer pattern (`subscribe` adds an observer, `update` notifies them all).
+ * Use `getCampusStore()`; there is one per browser tab.
+ */
 export class CampusStore {
     private snapshot: CampusSnapshot;
     private readonly observers: Set<CampusObserver> = new Set<CampusObserver>();
@@ -204,10 +207,11 @@ export class CampusStore {
     }
 }
 
+// Singleton pattern: the one instance, created lazily by getCampusStore()
 let instance: CampusStore | null = null;
 
 /**
- * Gets the store, creating it on first use. Browser only.
+ * Gets the store, creating it on first use (Singleton pattern). Browser only.
  * @returns The single store.
  */
 export function getCampusStore(): CampusStore {

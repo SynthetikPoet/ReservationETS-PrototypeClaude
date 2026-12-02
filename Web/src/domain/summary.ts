@@ -1,6 +1,9 @@
 /**
  * Responsibility: summarize a building or a floor for the cards of the home and building screens:
  * crowding, free rooms (optionally filtered) and active alerts.
+ *
+ * Facade pattern: one call runs availability, alerts, crowding and filters in order, so the views don't
+ * have to.
  * @module
  */
 
