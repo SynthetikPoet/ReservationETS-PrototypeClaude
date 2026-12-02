@@ -94,5 +94,8 @@ simulated on the device.
 
 - Works on phone and desktop. Large touch targets (≥ 44 px / 48 dp), readable contrast, keyboard
   navigation and labels on the Web.
+- Stays usable on a narrow phone (320 dp wide, e.g. with a large system display size) and with a large
+  system font: rows of buttons or chips wrap, with space between the rows, instead of squeezing their labels,
+  and the campus map's markers never overlap.
 - At most 3 taps from the home screen to a room's details.
 - Breadcrumb or back navigation always visible: Accueil › Pavillon B › 2e étage › B-2504.

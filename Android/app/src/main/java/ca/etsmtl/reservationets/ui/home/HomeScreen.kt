@@ -270,7 +270,8 @@ private fun SearchRow(title: String, subtitle: String, onClick: () -> Unit) {
 private fun FiltersSection(selection: FilterSelection, onChange: ((FilterSelection) -> FilterSelection) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         SectionTitle(stringResource(R.string.filters_title))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // on a narrow screen the chips wrap; without a vertical gap the rows of chips touch each other
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterToggle(stringResource(R.string.filter_alone), selection.isAlone) {
                 onChange { it.copy(isAlone = !it.isAlone) }
             }
@@ -286,7 +287,11 @@ private fun FiltersSection(selection: FilterSelection, onChange: ((FilterSelecti
         }
 
         if (selection.isTeam) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            // label and stepper need about 350 dp side by side; on a narrower screen the stepper goes below
+            FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.team_size_label), style = MaterialTheme.typography.bodyMedium)
                 Stepper(
                         value = selection.teamSize,

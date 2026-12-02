@@ -206,10 +206,13 @@ private fun AvailabilityCard(room: RoomState, state: RoomUiState) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Actions(room: RoomState, onItinerary: () -> Unit, onReserve: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        // the buttons share a line when both labels fit; otherwise each takes a full-width line of its own,
+        // instead of squeezing its label onto two lines (narrow screen or large font)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedButton(
                     onClick = onItinerary,
                     modifier = Modifier

@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -73,6 +73,9 @@ val LocalCampusClock = staticCompositionLocalOf<SimulatedClock> { error("No camp
 
 /** Smallest touch target (Material accessibility guideline). */
 val MIN_TOUCH_TARGET = 48.dp
+
+/** Stepper value width, so the buttons don't move when the number gets a second digit. */
+private val STEPPER_VALUE_MIN_WIDTH = 110.dp
 
 // the "il y a N min" text is recomputed this often; finer than a minute so it never lags much
 private const val AGE_TICK_MILLIS = 15_000L
@@ -381,7 +384,8 @@ fun RoomRow(
 }
 
 /**
- * Shows a "− value +" stepper with 48 dp buttons.
+ * Shows a "− value +" stepper with 48 dp buttons. When space runs out (narrow screen, large font), the value text
+ * wraps; the buttons never shrink.
  * @param value Current value.
  * @param range Allowed values.
  * @param valueText Text of the value ("4 personnes").
@@ -411,10 +415,13 @@ fun Stepper(
                     .semantics { contentDescription = decreaseDescription }) {
             Text("−", style = MaterialTheme.typography.titleLarge)
         }
+        // a weighted child is measured after the others, so both buttons always get their 48 dp first
         Text(
                 text = valueText,
                 style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.width(110.dp),
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .widthIn(min = STEPPER_VALUE_MIN_WIDTH),
                 textAlign = TextAlign.Center)
         FilledTonalIconButton(
                 onClick = { onChange(value + 1) },

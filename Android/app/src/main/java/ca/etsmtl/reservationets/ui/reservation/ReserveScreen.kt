@@ -157,7 +157,7 @@ fun ReserveScreen(
 private fun StartSection(state: ReserveUiState, onSelect: (LocalTime) -> Unit) {
     Column {
         SectionTitle(stringResource(R.string.reserve_start))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             state.slots.forEachIndexed { index, slot ->
                 val label = if (index == 0) {
                     stringResource(R.string.reserve_start_now, TimeText.clock(slot))
@@ -180,7 +180,7 @@ private fun DurationSection(state: ReserveUiState, onSelect: (Int) -> Unit) {
     val limits = state.snapshot.campus.rules.reservation
     Column {
         SectionTitle(stringResource(R.string.reserve_duration))
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             for (minutes in state.durations) {
                 FilterChip(
                         selected = minutes == state.durationMinutes,
