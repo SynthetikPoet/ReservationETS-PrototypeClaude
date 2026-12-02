@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReservationETS</string>
+    <string name="home_subtitle">Achalandage des pavillons en direct</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_reservations">Réservations</string>
+    <string name="nav_alerts">Alertes</string>
+    <string name="action_back">Retour</string>
+    <string name="action_refresh">Actualiser les données</string>
+    <string name="breadcrumb_description">Vous êtes ici : %1$s</string>
+
+    <!-- Live data -->
+    <string name="demo_badge">Mode démo</string>
+    <string name="demo_explanation">Hors des heures du campus : l\'heure affichée est simulée (prochain jour de semaine, 14 h 30).</string>
+    <string name="updated_at">Mis à jour à %1$s (%2$s)</string>
+    <string name="updated_just_now">à l\'instant</string>
+    <string name="updated_minutes_ago">il y a %1$d min</string>
+
+    <!-- Crowding -->
+    <string name="crowding_calm">Calme</string>
+    <string name="crowding_moderate">Moyen</string>
+    <string name="crowding_full">Plein</string>
+    <string name="crowding_percent">%1$d %%</string>
+    <string name="crowding_description">Achalandage %1$s, %2$d pour cent</string>
+    <plurals name="free_rooms">
+        <item quantity="one">%1$d salle libre</item>
+        <item quantity="many">%1$d salles libres</item>
+        <item quantity="other">%1$d salles libres</item>
+    </plurals>
+    <plurals name="matching_rooms">
+        <item quantity="one">%1$d salle correspond</item>
+        <item quantity="many">%1$d salles correspondent</item>
+        <item quantity="other">%1$d salles correspondent</item>
+    </plurals>
+    <string name="rooms_out_of">sur %1$d</string>
+
+    <!-- Search -->
+    <string name="search_hint">Salle (B-2504, 2504), pavillon, type…</string>
+    <string name="search_label">Rechercher</string>
+    <string name="search_clear">Effacer la recherche</string>
+    <string name="search_no_result">Aucun résultat pour « %1$s »</string>
+    <string name="search_building_result">Voir les étages</string>
+
+    <!-- Filters -->
+    <string name="filters_title">Que cherchez-vous ?</string>
+    <string name="filter_alone">Seul</string>
+    <string name="filter_quiet">Au calme</string>
+    <string name="filter_team">En équipe (%1$d)</string>
+    <string name="filter_outlets">Prises électriques</string>
+    <string name="filter_alone_help">Seul : au moins 1 place libre.</string>
+    <string name="filter_quiet_help">Au calme : niveau sonore Silencieux ou Calme en ce moment.</string>
+    <string name="filter_team_help">En équipe : au moins %1$d places libres, dans une salle prévue pour %1$d personnes.</string>
+    <string name="filter_outlets_help">Prises : au moins %1$d prise(s) libre(s).</string>
+    <string name="team_size_label">Taille de l\'équipe</string>
+    <string name="team_size_value">%1$d personnes</string>
+    <string name="team_size_decrease">Une personne de moins dans l\'équipe</string>
+    <string name="team_size_increase">Une personne de plus dans l\'équipe</string>
+    <string name="filters_clear">Effacer les filtres</string>
+    <string name="matching_title">Salles libres qui correspondent</string>
+    <string name="matching_show_all">Afficher les %1$d salles</string>
+    <string name="matching_show_less">Afficher moins</string>
+    <string name="matching_none">Aucune salle libre ne correspond pour le moment. Essayez d\'enlever un filtre.</string>
+
+    <!-- Home -->
+    <string name="favorites_title">Favoris</string>
+    <string name="favorites_empty">Touchez le cœur d\'une salle pour la retrouver ici en un geste.</string>
+    <string name="buildings_title">Pavillons</string>
+    <string name="alerts_action_description">Alertes : %1$d en cours</string>
+    <string name="map_title">Plan du campus</string>
+    <string name="map_building_description">%1$s, %2$s</string>
+    <string name="alert_badge">Alerte</string>
+
+    <!-- Building and floor -->
+    <string name="open_hours">Ouvert de %1$s à %2$s</string>
+    <string name="entrance_label">Entrée : %1$s</string>
+    <string name="floors_title">Étages</string>
+    <string name="floor_quietest">Le plus calme : %1$s (%2$s)</string>
+    <string name="floor_no_free">Aucune salle libre en ce moment</string>
+    <string name="plan_title">Plan de l\'étage</string>
+    <string name="plan_hint">Touchez une salle sur le plan ou dans la liste.</string>
+    <string name="plan_room_description">%1$s, %2$s</string>
+    <string name="legend_calm">Libre, peu de monde</string>
+    <string name="legend_moderate">Libre, à moitié pleine</string>
+    <string name="legend_full">Libre, presque pleine</string>
+    <string name="legend_unavailable">Non disponible</string>
+    <string name="legend_elevator">Ascenseur</string>
+    <string name="legend_route">Trajet</string>
+    <string name="rooms_title">Salles</string>
+    <string name="room_matches_filters">Correspond à vos filtres</string>
+    <string name="plan_seats">%1$d pl.</string>
+
+    <!-- Room status -->
+    <string name="status_available">Libre</string>
+    <string name="status_class">Cours en cours : %1$s jusqu\'à %2$s</string>
+    <string name="status_class_short">Cours %1$s</string>
+    <string name="status_alert">Fermée : %1$s</string>
+    <string name="status_alert_short">Fermée (alerte)</string>
+    <string name="status_closed">Pavillon fermé</string>
+    <string name="status_full">Pleine</string>
+    <string name="room_summary">%1$s · %2$d places libres · %3$s</string>
+
+    <!-- Room -->
+    <string name="capacity_label">Capacité</string>
+    <string name="capacity_value">%1$d–%2$d personnes</string>
+    <string name="present_label">Présents</string>
+    <string name="free_seats_label">Places libres</string>
+    <string name="outlets_label">Prises libres</string>
+    <string name="outlets_value">%1$d / %2$d</string>
+    <string name="noise_label">Niveau sonore</string>
+    <string name="noise_value">%1$s · %2$d dB</string>
+    <string name="noise_silent">Silencieux</string>
+    <string name="noise_quiet">Calme</string>
+    <string name="noise_lively">Animé</string>
+    <string name="noise_loud">Bruyant</string>
+    <string name="noise_explanation">%1$s = niveau sonore mesuré en ce moment, pas une zone de silence officielle.</string>
+    <string name="free_until">Libre jusqu\'à %1$s (encore %2$s)</string>
+    <string name="short_stay_warning">Moins de %1$d min : un cours commence bientôt.</string>
+    <string name="not_free_now">Pas libre en ce moment</string>
+    <string name="features_title">Équipements</string>
+    <string name="features_none">Aucun équipement particulier</string>
+    <string name="schedule_today">Horaire d\'aujourd\'hui</string>
+    <string name="schedule_week">Horaire de la semaine</string>
+    <string name="schedule_empty_day">Aucun cours</string>
+    <string name="schedule_in_progress">En cours</string>
+    <string name="schedule_time_range">%1$s – %2$s</string>
+    <string name="schedule_details">%1$s · %2$s · %3$d inscrits</string>
+    <string name="favorite_add">Ajouter aux favoris</string>
+    <string name="favorite_remove">Retirer des favoris</string>
+    <string name="action_itinerary">Itinéraire</string>
+    <string name="action_reserve">Réserver</string>
+    <string name="first_come">Premier arrivé, premier servi : cette salle ne se réserve pas.</string>
+    <string-array name="weekdays">
+        <item>Lundi</item>
+        <item>Mardi</item>
+        <item>Mercredi</item>
+        <item>Jeudi</item>
+        <item>Vendredi</item>
+    </string-array>
+
+    <!-- Itinerary -->
+    <string name="itinerary_title">Itinéraire vers %1$s</string>
+    <string name="step_enter">%1$s : entrez par %2$s.</string>
+    <string name="step_notice">Attention : %1$s</string>
+    <string name="step_elevator">Prenez l\'ascenseur jusqu\'au %1$s.</string>
+    <string name="step_stay">La salle est au %1$s : pas besoin d\'ascenseur.</string>
+    <string name="step_corridor_start">Suivez le corridor : la salle est près du début.</string>
+    <string name="step_corridor_middle">Suivez le corridor jusque vers le milieu de l\'étage.</string>
+    <string name="step_corridor_end">Suivez le corridor jusqu\'au fond de l\'étage.</string>
+    <string name="step_side_left">La salle %1$s est sur votre gauche.</string>
+    <string name="step_side_right">La salle %1$s est sur votre droite.</string>
+    <string name="step_number">Étape %1$d</string>
+    <string name="itinerary_plan_title">Trajet sur le plan</string>
+    <string name="itinerary_plan_description">Plan du %1$s : trajet de l\'ascenseur jusqu\'à la salle %2$s, sur votre %3$s.</string>
+    <string name="side_left">gauche</string>
+    <string name="side_right">droite</string>
+    <string name="action_open_room">Voir la salle</string>
+
+    <!-- Reservation -->
+    <string name="reserve_title">Réserver %1$s</string>
+    <string name="reserve_simulation">Simulation : aucune vraie réservation n\'est envoyée à l\'ÉTS.</string>
+    <string name="reserve_unavailable">Cette salle n\'est pas libre en ce moment : elle ne peut pas être réservée.</string>
+    <string name="reserve_too_short">Moins de %1$s avant %2$s : pas assez de temps pour réserver.</string>
+    <string name="reserve_start">Début</string>
+    <string name="reserve_start_now">Maintenant (%1$s)</string>
+    <string name="reserve_duration">Durée</string>
+    <string name="reserve_end">Fin à %1$s</string>
+    <string name="reserve_limits">Au plus %1$s par réservation, et jamais après %2$s (la salle est libre jusque-là).</string>
+    <string name="reserve_people">Nombre de personnes</string>
+    <string name="reserve_people_range">Cette salle accueille de %1$d à %2$d personnes.</string>
+    <string name="people_value">%1$d pers.</string>
+    <string name="people_decrease">Une personne de moins</string>
+    <string name="people_increase">Une personne de plus</string>
+    <string name="reserve_overlap">Vous avez déjà la réservation %1$s (%2$s, %3$s) sur ce créneau.</string>
+    <string name="reserve_overlap_hint">Réserver quand même vous donnera deux réservations en même temps.</string>
+    <string name="reserve_confirm">Confirmer la réservation</string>
+    <string name="reserve_confirm_anyway">Réserver quand même</string>
+    <string name="reserve_summary">%1$s · %2$s · %3$s</string>
+    <string name="confirmation_title">Réservation confirmée</string>
+    <string name="confirmation_code_label">Numéro de réservation</string>
+    <string name="confirmation_room">Salle</string>
+    <string name="confirmation_date">Date</string>
+    <string name="confirmation_time">Heure</string>
+    <string name="confirmation_people">Personnes</string>
+    <string name="confirmation_reminder">Rappel : une réservation dure au plus %1$s. Pour rester plus longtemps, faites une nouvelle réservation.</string>
+    <string name="confirmation_see_reservations">Voir mes réservations</string>
+    <string name="confirmation_home">Retour à l\'accueil</string>
+    <string name="confirmation_missing">Cette réservation n\'existe plus (elle a peut-être été annulée).</string>
+    <string name="reservations_title">Mes réservations</string>
+    <string name="reservations_empty">Aucune réservation. Ouvrez une salle réservable et touchez « Réserver ».</string>
+    <string name="reservation_status_upcoming">À venir</string>
+    <string name="reservation_status_active">En cours</string>
+    <string name="reservation_status_past">Terminée</string>
+    <string name="reservation_cancel">Annuler</string>
+    <string name="cancel_dialog_title">Annuler la réservation ?</string>
+    <string name="cancel_dialog_text">La réservation %1$s (%2$s, %3$s) sera supprimée.</string>
+    <string name="cancel_dialog_confirm">Annuler la réservation</string>
+    <string name="cancel_dialog_dismiss">Garder</string>
+
+    <!-- Alerts -->
+    <string name="alerts_active">En cours</string>
+    <string name="alerts_upcoming">Plus tard aujourd\'hui</string>
+    <string name="alerts_none">Aucune alerte en cours.</string>
+    <string name="alerts_none_upcoming">Aucune autre alerte prévue aujourd\'hui.</string>
+    <string name="severity_critical">Critique</string>
+    <string name="severity_warning">Avertissement</string>
+    <string name="severity_info">Information</string>
+    <string name="alert_where_building">%1$s, tout le bâtiment</string>
+    <string name="alert_where_floor">%1$s, %2$s</string>
+    <string name="alert_open_place">Voir l\'endroit</string>
+    <string name="not_found">Cet élément est introuvable.</string>
+</resources>

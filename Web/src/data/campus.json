@@ -1,0 +1,7291 @@
+{
+  "generatedWith": "shared/generate-campus.mjs (seed 20261201)",
+  "rules": {
+    "crowding": {
+      "greenBelow": 0.5,
+      "yellowBelow": 0.8
+    },
+    "noise": {
+      "silentBelowDb": 40,
+      "quietBelowDb": 50,
+      "moderateBelowDb": 60
+    },
+    "reservation": {
+      "minMinutes": 30,
+      "maxMinutes": 240,
+      "stepMinutes": 30
+    },
+    "shortStayWarningMinutes": 30,
+    "defaultTeamSize": 4,
+    "liveRefreshSeconds": 30
+  },
+  "buildings": [
+    {
+      "id": "A",
+      "name": "Pavillon A",
+      "shortName": "A",
+      "entrance": "Entrée principale, 1100 rue Notre-Dame Ouest",
+      "map": {
+        "x": 20,
+        "y": 55
+      },
+      "open": "07:00",
+      "close": "23:00",
+      "floors": [
+        {
+          "floor": 1,
+          "label": "1er étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "A-1030",
+            "A-1071",
+            "A-1062",
+            "A-1033"
+          ]
+        },
+        {
+          "floor": 2,
+          "label": "2e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "A-2090",
+            "A-2071",
+            "A-2042",
+            "A-2053",
+            "A-2044"
+          ]
+        },
+        {
+          "floor": 3,
+          "label": "3e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "A-3060",
+            "A-3061",
+            "A-3052",
+            "A-3063",
+            "A-3074"
+          ]
+        },
+        {
+          "floor": 4,
+          "label": "4e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "A-4010",
+            "A-4091",
+            "A-4092",
+            "A-4033",
+            "A-4014"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Pavillon B",
+      "shortName": "B",
+      "entrance": "Entrée rue Notre-Dame, face à la place de l'ÉTS",
+      "map": {
+        "x": 45,
+        "y": 35
+      },
+      "open": "07:00",
+      "close": "23:00",
+      "floors": [
+        {
+          "floor": 1,
+          "label": "1er étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "B-1030",
+            "B-1081",
+            "B-1072",
+            "B-1053"
+          ]
+        },
+        {
+          "floor": 2,
+          "label": "2e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "B-2050",
+            "B-2011",
+            "B-2042",
+            "B-2083",
+            "B-2044"
+          ]
+        },
+        {
+          "floor": 3,
+          "label": "3e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "B-3020",
+            "B-3081",
+            "B-3062",
+            "B-3083",
+            "B-3084"
+          ]
+        },
+        {
+          "floor": 4,
+          "label": "4e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "B-4010",
+            "B-4011",
+            "B-4082",
+            "B-4093",
+            "B-4064"
+          ]
+        },
+        {
+          "floor": 5,
+          "label": "5e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "B-5080",
+            "B-5011",
+            "B-5092",
+            "B-5013",
+            "B-5064"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Pavillon D",
+      "shortName": "D",
+      "entrance": "Entrée rue Peel",
+      "map": {
+        "x": 70,
+        "y": 25
+      },
+      "open": "07:00",
+      "close": "23:00",
+      "floors": [
+        {
+          "floor": 1,
+          "label": "1er étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "D-1030",
+            "D-1071",
+            "D-1092",
+            "D-1023"
+          ]
+        },
+        {
+          "floor": 2,
+          "label": "2e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "D-2090",
+            "D-2081",
+            "D-2092",
+            "D-2053",
+            "D-2034"
+          ]
+        },
+        {
+          "floor": 3,
+          "label": "3e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "D-3050",
+            "D-3051",
+            "D-3062",
+            "D-3033",
+            "D-3014"
+          ]
+        },
+        {
+          "floor": 4,
+          "label": "4e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "D-4080",
+            "D-4011",
+            "D-4022",
+            "D-4013",
+            "D-4044"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Pavillon E",
+      "shortName": "E",
+      "entrance": "Entrée rue William",
+      "map": {
+        "x": 75,
+        "y": 65
+      },
+      "open": "07:00",
+      "close": "23:00",
+      "floors": [
+        {
+          "floor": 1,
+          "label": "1er étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "E-1050",
+            "E-1031",
+            "E-1012",
+            "E-1043"
+          ]
+        },
+        {
+          "floor": 2,
+          "label": "2e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "E-2040",
+            "E-2011",
+            "E-2012",
+            "E-2033",
+            "E-2094"
+          ]
+        },
+        {
+          "floor": 3,
+          "label": "3e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "E-3070",
+            "E-3061",
+            "E-3052",
+            "E-3083",
+            "E-3054"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "name": "Pavillon F",
+      "shortName": "F",
+      "entrance": "Entrée rue Murray",
+      "map": {
+        "x": 50,
+        "y": 80
+      },
+      "open": "07:00",
+      "close": "23:00",
+      "floors": [
+        {
+          "floor": 1,
+          "label": "1er étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "F-1040",
+            "F-1011",
+            "F-1012",
+            "F-1093"
+          ]
+        },
+        {
+          "floor": 2,
+          "label": "2e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "F-2060",
+            "F-2071",
+            "F-2072",
+            "F-2013",
+            "F-2084"
+          ]
+        },
+        {
+          "floor": 3,
+          "label": "3e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "F-3070",
+            "F-3021",
+            "F-3022",
+            "F-3073",
+            "F-3064"
+          ]
+        },
+        {
+          "floor": 4,
+          "label": "4e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "F-4020",
+            "F-4051",
+            "F-4012",
+            "F-4023",
+            "F-4014"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "BIB",
+      "name": "Bibliothèque",
+      "shortName": "Bibl.",
+      "entrance": "Pavillon A, 1er étage, porte vitrée à gauche de l'accueil",
+      "map": {
+        "x": 22,
+        "y": 30
+      },
+      "open": "07:00",
+      "close": "23:00",
+      "floors": [
+        {
+          "floor": 1,
+          "label": "1er étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "BIB-101",
+            "BIB-102",
+            "BIB-103",
+            "BIB-104",
+            "BIB-105",
+            "BIB-106"
+          ]
+        },
+        {
+          "floor": 2,
+          "label": "2e étage",
+          "elevator": {
+            "x": 0,
+            "y": 45,
+            "w": 5,
+            "h": 10
+          },
+          "corridor": {
+            "x": 0,
+            "y": 42,
+            "w": 100,
+            "h": 16
+          },
+          "roomIds": [
+            "BIB-201",
+            "BIB-202",
+            "BIB-203",
+            "BIB-204",
+            "BIB-205",
+            "BIB-206"
+          ]
+        }
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "A-1030",
+      "buildingId": "A",
+      "floor": 1,
+      "number": "1030",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 37,
+      "occupants": 19,
+      "noiseDb": 59,
+      "outlets": 16,
+      "outletsFree": 7,
+      "reservable": false,
+      "features": [
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 33
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "GPA210",
+          "type": "Laboratoire",
+          "enrolled": 22
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 25
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "ELE140",
+          "type": "Laboratoire",
+          "enrolled": 23
+        },
+        {
+          "day": 4,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "CTN100",
+          "type": "Cours",
+          "enrolled": 20
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 30
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "ING150",
+          "type": "Examen",
+          "enrolled": 28
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 20
+        }
+      ]
+    },
+    {
+      "id": "A-1071",
+      "buildingId": "A",
+      "floor": 1,
+      "number": "1071",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 58,
+      "occupants": 57,
+      "noiseDb": 68,
+      "outlets": 22,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 50,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "ATE100",
+          "type": "Travaux pratiques",
+          "enrolled": 51
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 31
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "LOG100",
+          "type": "Examen",
+          "enrolled": 37
+        },
+        {
+          "day": 2,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "ELE140",
+          "type": "Laboratoire",
+          "enrolled": 58
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 32
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 52
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 54
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GPA210",
+          "type": "Travaux pratiques",
+          "enrolled": 34
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "ATE100",
+          "type": "Travaux pratiques",
+          "enrolled": 45
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 43
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 34
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "GTI320",
+          "type": "Laboratoire",
+          "enrolled": 39
+        }
+      ]
+    },
+    {
+      "id": "A-1062",
+      "buildingId": "A",
+      "floor": 1,
+      "number": "1062",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 35,
+      "occupants": 35,
+      "noiseDb": 72,
+      "outlets": 21,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Fenêtres",
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "GTI320",
+          "type": "Laboratoire",
+          "enrolled": 25
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG100",
+          "type": "Examen",
+          "enrolled": 34
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 27
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ING150",
+          "type": "Travaux pratiques",
+          "enrolled": 21
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 31
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "PHY332",
+          "type": "Laboratoire",
+          "enrolled": 35
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "PHY332",
+          "type": "Travaux pratiques",
+          "enrolled": 18
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GTI320",
+          "type": "Examen",
+          "enrolled": 34
+        }
+      ]
+    },
+    {
+      "id": "A-1033",
+      "buildingId": "A",
+      "floor": 1,
+      "number": "1033",
+      "kind": "open",
+      "kindLabel": "Espace ouvert",
+      "capacityMin": 1,
+      "capacityMax": 22,
+      "occupants": 20,
+      "noiseDb": 63,
+      "outlets": 10,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur",
+        "Fenêtres",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 50,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "A-2090",
+      "buildingId": "A",
+      "floor": 2,
+      "number": "2090",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 32,
+      "occupants": 22,
+      "noiseDb": 61,
+      "outlets": 10,
+      "outletsFree": 1,
+      "reservable": false,
+      "features": [],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "LOG240",
+          "type": "Laboratoire",
+          "enrolled": 21
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "ATE100",
+          "type": "Examen",
+          "enrolled": 19
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ATE100",
+          "type": "Laboratoire",
+          "enrolled": 31
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 23
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 22
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "PHY332",
+          "type": "Travaux pratiques",
+          "enrolled": 21
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "ATE100",
+          "type": "Laboratoire",
+          "enrolled": 16
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 26
+        }
+      ]
+    },
+    {
+      "id": "A-2071",
+      "buildingId": "A",
+      "floor": 2,
+      "number": "2071",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 47,
+      "occupants": 45,
+      "noiseDb": 69,
+      "outlets": 21,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur",
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "CTN100",
+          "type": "Examen",
+          "enrolled": 24
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MAT165",
+          "type": "Laboratoire",
+          "enrolled": 38
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 30
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 34
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 46
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 47
+        },
+        {
+          "day": 4,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 31
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "ING150",
+          "type": "Examen",
+          "enrolled": 37
+        }
+      ]
+    },
+    {
+      "id": "A-2042",
+      "buildingId": "A",
+      "floor": 2,
+      "number": "2042",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 4,
+      "occupants": 4,
+      "noiseDb": 59,
+      "outlets": 9,
+      "outletsFree": 7,
+      "reservable": true,
+      "features": [
+        "Fenêtres",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "A-2053",
+      "buildingId": "A",
+      "floor": 2,
+      "number": "2053",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 6,
+      "occupants": 4,
+      "noiseDb": 60,
+      "outlets": 4,
+      "outletsFree": 2,
+      "reservable": true,
+      "features": [
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "A-2044",
+      "buildingId": "A",
+      "floor": 2,
+      "number": "2044",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 31,
+      "occupants": 22,
+      "noiseDb": 60,
+      "outlets": 22,
+      "outletsFree": 11,
+      "reservable": false,
+      "features": [
+        "Fenêtres",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "CTN100",
+          "type": "Laboratoire",
+          "enrolled": 28
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 21
+        },
+        {
+          "day": 2,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 19
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "MEC111",
+          "type": "Travaux pratiques",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 25
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 18
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "PHY332",
+          "type": "Examen",
+          "enrolled": 22
+        }
+      ]
+    },
+    {
+      "id": "A-3060",
+      "buildingId": "A",
+      "floor": 3,
+      "number": "3060",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 35,
+      "occupants": 27,
+      "noiseDb": 64,
+      "outlets": 24,
+      "outletsFree": 7,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "MAT165",
+          "type": "Travaux pratiques",
+          "enrolled": 33
+        },
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 28
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 24
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "MEC111",
+          "type": "Examen",
+          "enrolled": 21
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "MEC111",
+          "type": "Travaux pratiques",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 34
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "LOG121",
+          "type": "Laboratoire",
+          "enrolled": 27
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 23
+        }
+      ]
+    },
+    {
+      "id": "A-3061",
+      "buildingId": "A",
+      "floor": 3,
+      "number": "3061",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 37,
+      "occupants": 25,
+      "noiseDb": 60,
+      "outlets": 22,
+      "outletsFree": 3,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Vue sur la ville",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "MEC111",
+          "type": "Travaux pratiques",
+          "enrolled": 35
+        },
+        {
+          "day": 1,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "CTN100",
+          "type": "Cours",
+          "enrolled": 19
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "GTI320",
+          "type": "Laboratoire",
+          "enrolled": 29
+        },
+        {
+          "day": 2,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "CTN100",
+          "type": "Examen",
+          "enrolled": 27
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG121",
+          "type": "Travaux pratiques",
+          "enrolled": 35
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 28
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 28
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 36
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 35
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GPA210",
+          "type": "Laboratoire",
+          "enrolled": 27
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "ELE140",
+          "type": "Laboratoire",
+          "enrolled": 37
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "ATE100",
+          "type": "Examen",
+          "enrolled": 22
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "LOG100",
+          "type": "Travaux pratiques",
+          "enrolled": 19
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 25
+        }
+      ]
+    },
+    {
+      "id": "A-3052",
+      "buildingId": "A",
+      "floor": 3,
+      "number": "3052",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 6,
+      "occupants": 6,
+      "noiseDb": 61,
+      "outlets": 8,
+      "outletsFree": 5,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "A-3063",
+      "buildingId": "A",
+      "floor": 3,
+      "number": "3063",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 8,
+      "occupants": 7,
+      "noiseDb": 63,
+      "outlets": 6,
+      "outletsFree": 2,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "A-3074",
+      "buildingId": "A",
+      "floor": 3,
+      "number": "3074",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 10,
+      "occupants": 10,
+      "noiseDb": 57,
+      "outlets": 7,
+      "outletsFree": 2,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "A-4010",
+      "buildingId": "A",
+      "floor": 4,
+      "number": "4010",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 31,
+      "occupants": 20,
+      "noiseDb": 58,
+      "outlets": 12,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Fenêtres",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "GPA210",
+          "type": "Travaux pratiques",
+          "enrolled": 24
+        },
+        {
+          "day": 2,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "MAT210",
+          "type": "Travaux pratiques",
+          "enrolled": 19
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG100",
+          "type": "Examen",
+          "enrolled": 19
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 25
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ING150",
+          "type": "Laboratoire",
+          "enrolled": 17
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "GTI320",
+          "type": "Examen",
+          "enrolled": 29
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "MAT165",
+          "type": "Laboratoire",
+          "enrolled": 16
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "MAT165",
+          "type": "Laboratoire",
+          "enrolled": 19
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "GTI320",
+          "type": "Travaux pratiques",
+          "enrolled": 24
+        }
+      ]
+    },
+    {
+      "id": "A-4091",
+      "buildingId": "A",
+      "floor": 4,
+      "number": "4091",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 40,
+      "occupants": 33,
+      "noiseDb": 67,
+      "outlets": 14,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 21
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 27
+        },
+        {
+          "day": 1,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 34
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "MEC111",
+          "type": "Laboratoire",
+          "enrolled": 36
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG240",
+          "type": "Examen",
+          "enrolled": 22
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 32
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "MEC111",
+          "type": "Laboratoire",
+          "enrolled": 38
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG100",
+          "type": "Examen",
+          "enrolled": 27
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 20
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 24
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG100",
+          "type": "Travaux pratiques",
+          "enrolled": 21
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ATE100",
+          "type": "Examen",
+          "enrolled": 31
+        }
+      ]
+    },
+    {
+      "id": "A-4092",
+      "buildingId": "A",
+      "floor": 4,
+      "number": "4092",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 8,
+      "occupants": 4,
+      "noiseDb": 48,
+      "outlets": 8,
+      "outletsFree": 6,
+      "reservable": true,
+      "features": [
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "A-4033",
+      "buildingId": "A",
+      "floor": 4,
+      "number": "4033",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 9,
+      "occupants": 7,
+      "noiseDb": 61,
+      "outlets": 5,
+      "outletsFree": 1,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Climatisation",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "A-4014",
+      "buildingId": "A",
+      "floor": 4,
+      "number": "4014",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 11,
+      "occupants": 9,
+      "noiseDb": 55,
+      "outlets": 4,
+      "outletsFree": 0,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-1030",
+      "buildingId": "B",
+      "floor": 1,
+      "number": "1030",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 59,
+      "occupants": 35,
+      "noiseDb": 62,
+      "outlets": 9,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "ING150",
+          "type": "Laboratoire",
+          "enrolled": 57
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 34
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 37
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 44
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "LOG121",
+          "type": "Travaux pratiques",
+          "enrolled": 52
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 37
+        }
+      ]
+    },
+    {
+      "id": "B-1081",
+      "buildingId": "B",
+      "floor": 1,
+      "number": "1081",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 50,
+      "occupants": 21,
+      "noiseDb": 54,
+      "outlets": 24,
+      "outletsFree": 8,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 50,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "GTI320",
+          "type": "Travaux pratiques",
+          "enrolled": 48
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 33
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG240",
+          "type": "Laboratoire",
+          "enrolled": 37
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG121",
+          "type": "Laboratoire",
+          "enrolled": 31
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 33
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG100",
+          "type": "Travaux pratiques",
+          "enrolled": 25
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ATE100",
+          "type": "Examen",
+          "enrolled": 35
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "CTN100",
+          "type": "Laboratoire",
+          "enrolled": 25
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 30
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 49
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 48
+        }
+      ]
+    },
+    {
+      "id": "B-1072",
+      "buildingId": "B",
+      "floor": 1,
+      "number": "1072",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 20,
+      "occupants": 7,
+      "noiseDb": 50,
+      "outlets": 34,
+      "outletsFree": 29,
+      "reservable": false,
+      "features": [
+        "Vue sur la ville",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 13
+        },
+        {
+          "day": 2,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "PHY332",
+          "type": "Laboratoire",
+          "enrolled": 11
+        },
+        {
+          "day": 2,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 10
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "PHY332",
+          "type": "Examen",
+          "enrolled": 13
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "LOG210",
+          "type": "Examen",
+          "enrolled": 19
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "CTN100",
+          "type": "Examen",
+          "enrolled": 20
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 18
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 15
+        },
+        {
+          "day": 4,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "GPA210",
+          "type": "Laboratoire",
+          "enrolled": 13
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "MAT210",
+          "type": "Travaux pratiques",
+          "enrolled": 12
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 19
+        }
+      ]
+    },
+    {
+      "id": "B-1053",
+      "buildingId": "B",
+      "floor": 1,
+      "number": "1053",
+      "kind": "open",
+      "kindLabel": "Espace ouvert",
+      "capacityMin": 1,
+      "capacityMax": 27,
+      "occupants": 16,
+      "noiseDb": 58,
+      "outlets": 13,
+      "outletsFree": 5,
+      "reservable": false,
+      "features": [],
+      "plan": {
+        "x": 50,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-2050",
+      "buildingId": "B",
+      "floor": 2,
+      "number": "2050",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 56,
+      "occupants": 16,
+      "noiseDb": 52,
+      "outlets": 10,
+      "outletsFree": 4,
+      "reservable": false,
+      "features": [
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 28
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 29
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "GPA210",
+          "type": "Examen",
+          "enrolled": 46
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "ING150",
+          "type": "Examen",
+          "enrolled": 50
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "MAT165",
+          "type": "Laboratoire",
+          "enrolled": 51
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 55
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 30
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "GTI320",
+          "type": "Travaux pratiques",
+          "enrolled": 56
+        }
+      ]
+    },
+    {
+      "id": "B-2011",
+      "buildingId": "B",
+      "floor": 2,
+      "number": "2011",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 32,
+      "occupants": 23,
+      "noiseDb": 63,
+      "outlets": 22,
+      "outletsFree": 8,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Fenêtres",
+        "Vue sur la ville",
+        "Climatisation",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 18
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 31
+        },
+        {
+          "day": 2,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 28
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "GTI320",
+          "type": "Travaux pratiques",
+          "enrolled": 23
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 21
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "GTI320",
+          "type": "Laboratoire",
+          "enrolled": 29
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 21
+        }
+      ]
+    },
+    {
+      "id": "B-2042",
+      "buildingId": "B",
+      "floor": 2,
+      "number": "2042",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 4,
+      "occupants": 3,
+      "noiseDb": 55,
+      "outlets": 10,
+      "outletsFree": 9,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-2083",
+      "buildingId": "B",
+      "floor": 2,
+      "number": "2083",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 10,
+      "occupants": 4,
+      "noiseDb": 52,
+      "outlets": 8,
+      "outletsFree": 5,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-2044",
+      "buildingId": "B",
+      "floor": 2,
+      "number": "2044",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 29,
+      "occupants": 14,
+      "noiseDb": 55,
+      "outlets": 30,
+      "outletsFree": 19,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 29
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 27
+        },
+        {
+          "day": 2,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "MAT165",
+          "type": "Examen",
+          "enrolled": 23
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "CTN100",
+          "type": "Travaux pratiques",
+          "enrolled": 16
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 29
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "PHY332",
+          "type": "Laboratoire",
+          "enrolled": 26
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "CTN100",
+          "type": "Cours",
+          "enrolled": 20
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 22
+        }
+      ]
+    },
+    {
+      "id": "B-3020",
+      "buildingId": "B",
+      "floor": 3,
+      "number": "3020",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 57,
+      "occupants": 43,
+      "noiseDb": 64,
+      "outlets": 19,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Fenêtres",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "PHY332",
+          "type": "Laboratoire",
+          "enrolled": 49
+        },
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 44
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "PHY332",
+          "type": "Laboratoire",
+          "enrolled": 47
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 32
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 34
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 47
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "CTN100",
+          "type": "Cours",
+          "enrolled": 52
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 54
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "MEC111",
+          "type": "Examen",
+          "enrolled": 30
+        }
+      ]
+    },
+    {
+      "id": "B-3081",
+      "buildingId": "B",
+      "floor": 3,
+      "number": "3081",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 53,
+      "occupants": 36,
+      "noiseDb": 57,
+      "outlets": 13,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur",
+        "Vue sur la ville",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "LOG100",
+          "type": "Examen",
+          "enrolled": 40
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "GPA210",
+          "type": "Laboratoire",
+          "enrolled": 47
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG210",
+          "type": "Examen",
+          "enrolled": 41
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 48
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MAT165",
+          "type": "Travaux pratiques",
+          "enrolled": 50
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "ING150",
+          "type": "Examen",
+          "enrolled": 51
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "LOG100",
+          "type": "Travaux pratiques",
+          "enrolled": 43
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GPA210",
+          "type": "Laboratoire",
+          "enrolled": 45
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 40
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "PHY332",
+          "type": "Examen",
+          "enrolled": 42
+        }
+      ]
+    },
+    {
+      "id": "B-3062",
+      "buildingId": "B",
+      "floor": 3,
+      "number": "3062",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 6,
+      "occupants": 3,
+      "noiseDb": 48,
+      "outlets": 6,
+      "outletsFree": 4,
+      "reservable": true,
+      "features": [
+        "Climatisation",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-3083",
+      "buildingId": "B",
+      "floor": 3,
+      "number": "3083",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 10,
+      "occupants": 3,
+      "noiseDb": 51,
+      "outlets": 8,
+      "outletsFree": 6,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-3084",
+      "buildingId": "B",
+      "floor": 3,
+      "number": "3084",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 35,
+      "occupants": 25,
+      "noiseDb": 60,
+      "outlets": 21,
+      "outletsFree": 1,
+      "reservable": false,
+      "features": [
+        "Fenêtres",
+        "Climatisation",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "ELE140",
+          "type": "Laboratoire",
+          "enrolled": 23
+        },
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "PHY332",
+          "type": "Travaux pratiques",
+          "enrolled": 23
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MAT210",
+          "type": "Laboratoire",
+          "enrolled": 31
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 35
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "MAT210",
+          "type": "Laboratoire",
+          "enrolled": 21
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 33
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "LOG240",
+          "type": "Travaux pratiques",
+          "enrolled": 26
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "GPA210",
+          "type": "Travaux pratiques",
+          "enrolled": 20
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 19
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 27
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 30
+        }
+      ]
+    },
+    {
+      "id": "B-4010",
+      "buildingId": "B",
+      "floor": 4,
+      "number": "4010",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 33,
+      "occupants": 13,
+      "noiseDb": 52,
+      "outlets": 8,
+      "outletsFree": 2,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 24
+        },
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "GTI320",
+          "type": "Laboratoire",
+          "enrolled": 21
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG210",
+          "type": "Travaux pratiques",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 18
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 30
+        },
+        {
+          "day": 4,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "CTN100",
+          "type": "Examen",
+          "enrolled": 18
+        }
+      ]
+    },
+    {
+      "id": "B-4011",
+      "buildingId": "B",
+      "floor": 4,
+      "number": "4011",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 56,
+      "occupants": 41,
+      "noiseDb": 61,
+      "outlets": 16,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG121",
+          "type": "Travaux pratiques",
+          "enrolled": 45
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 38
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 47
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG210",
+          "type": "Examen",
+          "enrolled": 45
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 56
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "ING150",
+          "type": "Travaux pratiques",
+          "enrolled": 44
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 29
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "GPA210",
+          "type": "Examen",
+          "enrolled": 48
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 29
+        }
+      ]
+    },
+    {
+      "id": "B-4082",
+      "buildingId": "B",
+      "floor": 4,
+      "number": "4082",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 5,
+      "occupants": 4,
+      "noiseDb": 55,
+      "outlets": 9,
+      "outletsFree": 7,
+      "reservable": true,
+      "features": [
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-4093",
+      "buildingId": "B",
+      "floor": 4,
+      "number": "4093",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 6,
+      "occupants": 2,
+      "noiseDb": 50,
+      "outlets": 8,
+      "outletsFree": 7,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-4064",
+      "buildingId": "B",
+      "floor": 4,
+      "number": "4064",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 21,
+      "occupants": 6,
+      "noiseDb": 53,
+      "outlets": 21,
+      "outletsFree": 19,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG100",
+          "type": "Travaux pratiques",
+          "enrolled": 19
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "ATE100",
+          "type": "Travaux pratiques",
+          "enrolled": 13
+        },
+        {
+          "day": 2,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG240",
+          "type": "Cours",
+          "enrolled": 12
+        },
+        {
+          "day": 2,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 17
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG240",
+          "type": "Laboratoire",
+          "enrolled": 15
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG240",
+          "type": "Laboratoire",
+          "enrolled": 15
+        },
+        {
+          "day": 4,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 13
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "MEC111",
+          "type": "Examen",
+          "enrolled": 14
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG210",
+          "type": "Examen",
+          "enrolled": 12
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 20
+        }
+      ]
+    },
+    {
+      "id": "B-5080",
+      "buildingId": "B",
+      "floor": 5,
+      "number": "5080",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 31,
+      "occupants": 12,
+      "noiseDb": 52,
+      "outlets": 10,
+      "outletsFree": 4,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "CTN100",
+          "type": "Laboratoire",
+          "enrolled": 25
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "ING150",
+          "type": "Laboratoire",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "PHY332",
+          "type": "Travaux pratiques",
+          "enrolled": 20
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 21
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "ATE100",
+          "type": "Laboratoire",
+          "enrolled": 25
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MAT210",
+          "type": "Travaux pratiques",
+          "enrolled": 20
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 17
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "CTN100",
+          "type": "Laboratoire",
+          "enrolled": 30
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 19
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 24
+        }
+      ]
+    },
+    {
+      "id": "B-5011",
+      "buildingId": "B",
+      "floor": 5,
+      "number": "5011",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 41,
+      "occupants": 23,
+      "noiseDb": 61,
+      "outlets": 20,
+      "outletsFree": 3,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 37
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 38
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "MAT210",
+          "type": "Laboratoire",
+          "enrolled": 40
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 35
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "CTN100",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 32
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG240",
+          "type": "Travaux pratiques",
+          "enrolled": 24
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 33
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 32
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 30
+        }
+      ]
+    },
+    {
+      "id": "B-5092",
+      "buildingId": "B",
+      "floor": 5,
+      "number": "5092",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 12,
+      "occupants": 5,
+      "noiseDb": 48,
+      "outlets": 10,
+      "outletsFree": 7,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-5013",
+      "buildingId": "B",
+      "floor": 5,
+      "number": "5013",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 8,
+      "occupants": 2,
+      "noiseDb": 49,
+      "outlets": 5,
+      "outletsFree": 3,
+      "reservable": true,
+      "features": [
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "B-5064",
+      "buildingId": "B",
+      "floor": 5,
+      "number": "5064",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 33,
+      "occupants": 16,
+      "noiseDb": 55,
+      "outlets": 33,
+      "outletsFree": 23,
+      "reservable": false,
+      "features": [
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "ING150",
+          "type": "Laboratoire",
+          "enrolled": 32
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG240",
+          "type": "Laboratoire",
+          "enrolled": 27
+        },
+        {
+          "day": 2,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "PHY332",
+          "type": "Travaux pratiques",
+          "enrolled": 21
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Travaux pratiques",
+          "enrolled": 27
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 33
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GPA210",
+          "type": "Travaux pratiques",
+          "enrolled": 28
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "GTI320",
+          "type": "Laboratoire",
+          "enrolled": 32
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "CTN100",
+          "type": "Travaux pratiques",
+          "enrolled": 32
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 27
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 27
+        }
+      ]
+    },
+    {
+      "id": "D-1030",
+      "buildingId": "D",
+      "floor": 1,
+      "number": "1030",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 41,
+      "occupants": 18,
+      "noiseDb": 55,
+      "outlets": 17,
+      "outletsFree": 3,
+      "reservable": false,
+      "features": [],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 38
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 40
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 31
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 29
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "LOG121",
+          "type": "Laboratoire",
+          "enrolled": 24
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 27
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 22
+        }
+      ]
+    },
+    {
+      "id": "D-1071",
+      "buildingId": "D",
+      "floor": 1,
+      "number": "1071",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 35,
+      "occupants": 9,
+      "noiseDb": 54,
+      "outlets": 11,
+      "outletsFree": 7,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Fenêtres",
+        "Vue sur la ville",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 50,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MAT210",
+          "type": "Laboratoire",
+          "enrolled": 20
+        },
+        {
+          "day": 1,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "GTI320",
+          "type": "Examen",
+          "enrolled": 30
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "LOG240",
+          "type": "Cours",
+          "enrolled": 29
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG240",
+          "type": "Examen",
+          "enrolled": 18
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 30
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG121",
+          "type": "Travaux pratiques",
+          "enrolled": 27
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "ING150",
+          "type": "Examen",
+          "enrolled": 23
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "GTI320",
+          "type": "Examen",
+          "enrolled": 27
+        }
+      ]
+    },
+    {
+      "id": "D-1092",
+      "buildingId": "D",
+      "floor": 1,
+      "number": "1092",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 22,
+      "occupants": 8,
+      "noiseDb": 56,
+      "outlets": 23,
+      "outletsFree": 20,
+      "reservable": false,
+      "features": [
+        "Fenêtres",
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 19
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 14
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "PHY332",
+          "type": "Examen",
+          "enrolled": 22
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "MAT165",
+          "type": "Travaux pratiques",
+          "enrolled": 13
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 11
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 13
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 11
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 17
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG240",
+          "type": "Cours",
+          "enrolled": 12
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 20
+        }
+      ]
+    },
+    {
+      "id": "D-1023",
+      "buildingId": "D",
+      "floor": 1,
+      "number": "1023",
+      "kind": "open",
+      "kindLabel": "Espace ouvert",
+      "capacityMin": 1,
+      "capacityMax": 26,
+      "occupants": 7,
+      "noiseDb": 54,
+      "outlets": 14,
+      "outletsFree": 11,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 50,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "D-2090",
+      "buildingId": "D",
+      "floor": 2,
+      "number": "2090",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 31,
+      "occupants": 20,
+      "noiseDb": 59,
+      "outlets": 13,
+      "outletsFree": 5,
+      "reservable": false,
+      "features": [
+        "Climatisation",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG240",
+          "type": "Examen",
+          "enrolled": 28
+        },
+        {
+          "day": 1,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG121",
+          "type": "Laboratoire",
+          "enrolled": 30
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GTI320",
+          "type": "Laboratoire",
+          "enrolled": 22
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 16
+        },
+        {
+          "day": 2,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 27
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "ATE100",
+          "type": "Laboratoire",
+          "enrolled": 25
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG240",
+          "type": "Laboratoire",
+          "enrolled": 20
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 28
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 31
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "MAT165",
+          "type": "Travaux pratiques",
+          "enrolled": 17
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "LOG210",
+          "type": "Travaux pratiques",
+          "enrolled": 16
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 25
+        }
+      ]
+    },
+    {
+      "id": "D-2081",
+      "buildingId": "D",
+      "floor": 2,
+      "number": "2081",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 36,
+      "occupants": 7,
+      "noiseDb": 51,
+      "outlets": 18,
+      "outletsFree": 14,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Fenêtres",
+        "Vue sur la ville",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 33
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MAT165",
+          "type": "Laboratoire",
+          "enrolled": 26
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG121",
+          "type": "Laboratoire",
+          "enrolled": 33
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "ATE100",
+          "type": "Examen",
+          "enrolled": 36
+        },
+        {
+          "day": 4,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MEC111",
+          "type": "Travaux pratiques",
+          "enrolled": 26
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "GPA210",
+          "type": "Examen",
+          "enrolled": 30
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG210",
+          "type": "Travaux pratiques",
+          "enrolled": 19
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "CTN100",
+          "type": "Examen",
+          "enrolled": 33
+        }
+      ]
+    },
+    {
+      "id": "D-2092",
+      "buildingId": "D",
+      "floor": 2,
+      "number": "2092",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 8,
+      "occupants": 0,
+      "noiseDb": 34,
+      "outlets": 9,
+      "outletsFree": 9,
+      "reservable": true,
+      "features": [
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "D-2053",
+      "buildingId": "D",
+      "floor": 2,
+      "number": "2053",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 8,
+      "occupants": 3,
+      "noiseDb": 51,
+      "outlets": 4,
+      "outletsFree": 2,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "D-2034",
+      "buildingId": "D",
+      "floor": 2,
+      "number": "2034",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 11,
+      "occupants": 3,
+      "noiseDb": 42,
+      "outlets": 10,
+      "outletsFree": 8,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "D-3050",
+      "buildingId": "D",
+      "floor": 3,
+      "number": "3050",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 39,
+      "occupants": 22,
+      "noiseDb": 59,
+      "outlets": 13,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "LOG121",
+          "type": "Travaux pratiques",
+          "enrolled": 38
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 21
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "GPA210",
+          "type": "Laboratoire",
+          "enrolled": 37
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "GTI320",
+          "type": "Laboratoire",
+          "enrolled": 36
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "LOG100",
+          "type": "Travaux pratiques",
+          "enrolled": 39
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "ING150",
+          "type": "Examen",
+          "enrolled": 38
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "MAT210",
+          "type": "Laboratoire",
+          "enrolled": 28
+        }
+      ]
+    },
+    {
+      "id": "D-3051",
+      "buildingId": "D",
+      "floor": 3,
+      "number": "3051",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 56,
+      "occupants": 18,
+      "noiseDb": 49,
+      "outlets": 18,
+      "outletsFree": 7,
+      "reservable": false,
+      "features": [
+        "Fenêtres",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "MEC111",
+          "type": "Laboratoire",
+          "enrolled": 55
+        },
+        {
+          "day": 2,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 40
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 53
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "ATE100",
+          "type": "Laboratoire",
+          "enrolled": 38
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 40
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 41
+        },
+        {
+          "day": 4,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 32
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "GPA210",
+          "type": "Laboratoire",
+          "enrolled": 33
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "GTI320",
+          "type": "Laboratoire",
+          "enrolled": 43
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG240",
+          "type": "Laboratoire",
+          "enrolled": 36
+        }
+      ]
+    },
+    {
+      "id": "D-3062",
+      "buildingId": "D",
+      "floor": 3,
+      "number": "3062",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 11,
+      "occupants": 3,
+      "noiseDb": 40,
+      "outlets": 10,
+      "outletsFree": 8,
+      "reservable": true,
+      "features": [
+        "Fenêtres",
+        "Vue sur la ville",
+        "Climatisation",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "D-3033",
+      "buildingId": "D",
+      "floor": 3,
+      "number": "3033",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 6,
+      "occupants": 0,
+      "noiseDb": 42,
+      "outlets": 8,
+      "outletsFree": 8,
+      "reservable": true,
+      "features": [
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "D-3014",
+      "buildingId": "D",
+      "floor": 3,
+      "number": "3014",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 21,
+      "occupants": 3,
+      "noiseDb": 49,
+      "outlets": 27,
+      "outletsFree": 26,
+      "reservable": false,
+      "features": [],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "MEC111",
+          "type": "Examen",
+          "enrolled": 21
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "MAT165",
+          "type": "Travaux pratiques",
+          "enrolled": 20
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MAT210",
+          "type": "Travaux pratiques",
+          "enrolled": 11
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "MEC111",
+          "type": "Laboratoire",
+          "enrolled": 12
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 13
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 14
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "CTN100",
+          "type": "Examen",
+          "enrolled": 17
+        }
+      ]
+    },
+    {
+      "id": "D-4080",
+      "buildingId": "D",
+      "floor": 4,
+      "number": "4080",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 47,
+      "occupants": 13,
+      "noiseDb": 52,
+      "outlets": 13,
+      "outletsFree": 8,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 43
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 35
+        },
+        {
+          "day": 2,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "PHY332",
+          "type": "Travaux pratiques",
+          "enrolled": 30
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG240",
+          "type": "Travaux pratiques",
+          "enrolled": 38
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 28
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 36
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG100",
+          "type": "Travaux pratiques",
+          "enrolled": 42
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "PHY332",
+          "type": "Laboratoire",
+          "enrolled": 40
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "PHY332",
+          "type": "Examen",
+          "enrolled": 44
+        }
+      ]
+    },
+    {
+      "id": "D-4011",
+      "buildingId": "D",
+      "floor": 4,
+      "number": "4011",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 51,
+      "occupants": 26,
+      "noiseDb": 53,
+      "outlets": 16,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 31
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 30
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 41
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 39
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 42
+        }
+      ]
+    },
+    {
+      "id": "D-4022",
+      "buildingId": "D",
+      "floor": 4,
+      "number": "4022",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 11,
+      "occupants": 2,
+      "noiseDb": 43,
+      "outlets": 10,
+      "outletsFree": 9,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Fenêtres",
+        "Climatisation",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "D-4013",
+      "buildingId": "D",
+      "floor": 4,
+      "number": "4013",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 6,
+      "occupants": 3,
+      "noiseDb": 52,
+      "outlets": 8,
+      "outletsFree": 6,
+      "reservable": true,
+      "features": [
+        "Fenêtres",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "D-4044",
+      "buildingId": "D",
+      "floor": 4,
+      "number": "4044",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 29,
+      "occupants": 12,
+      "noiseDb": 53,
+      "outlets": 30,
+      "outletsFree": 24,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "CTN100",
+          "type": "Examen",
+          "enrolled": 16
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "ING150",
+          "type": "Travaux pratiques",
+          "enrolled": 23
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG240",
+          "type": "Travaux pratiques",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "ELE140",
+          "type": "Laboratoire",
+          "enrolled": 19
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 24
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 20
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "GTI320",
+          "type": "Examen",
+          "enrolled": 26
+        }
+      ]
+    },
+    {
+      "id": "E-1050",
+      "buildingId": "E",
+      "floor": 1,
+      "number": "1050",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 60,
+      "occupants": 44,
+      "noiseDb": 62,
+      "outlets": 23,
+      "outletsFree": 0,
+      "reservable": true,
+      "features": [],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 32
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "ATE100",
+          "type": "Laboratoire",
+          "enrolled": 58
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 30
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "GPA210",
+          "type": "Examen",
+          "enrolled": 39
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "CTN100",
+          "type": "Cours",
+          "enrolled": 34
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 46
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "ING150",
+          "type": "Laboratoire",
+          "enrolled": 44
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 34
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MAT165",
+          "type": "Laboratoire",
+          "enrolled": 58
+        }
+      ]
+    },
+    {
+      "id": "E-1031",
+      "buildingId": "E",
+      "floor": 1,
+      "number": "1031",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 56,
+      "occupants": 46,
+      "noiseDb": 67,
+      "outlets": 11,
+      "outletsFree": 0,
+      "reservable": true,
+      "features": [
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 50,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 41
+        },
+        {
+          "day": 1,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG121",
+          "type": "Travaux pratiques",
+          "enrolled": 45
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ATE100",
+          "type": "Examen",
+          "enrolled": 45
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG240",
+          "type": "Cours",
+          "enrolled": 36
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 48
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MEC111",
+          "type": "Travaux pratiques",
+          "enrolled": 32
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "CTN100",
+          "type": "Laboratoire",
+          "enrolled": 56
+        },
+        {
+          "day": 4,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 56
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 44
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 51
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 41
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 53
+        }
+      ]
+    },
+    {
+      "id": "E-1012",
+      "buildingId": "E",
+      "floor": 1,
+      "number": "1012",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 31,
+      "occupants": 26,
+      "noiseDb": 66,
+      "outlets": 31,
+      "outletsFree": 18,
+      "reservable": true,
+      "features": [
+        "Vue sur la ville",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 24
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 24
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 19
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 23
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 20
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "GTI320",
+          "type": "Examen",
+          "enrolled": 27
+        }
+      ]
+    },
+    {
+      "id": "E-1043",
+      "buildingId": "E",
+      "floor": 1,
+      "number": "1043",
+      "kind": "open",
+      "kindLabel": "Espace ouvert",
+      "capacityMin": 1,
+      "capacityMax": 23,
+      "occupants": 14,
+      "noiseDb": 62,
+      "outlets": 29,
+      "outletsFree": 22,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur",
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 50,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "E-2040",
+      "buildingId": "E",
+      "floor": 2,
+      "number": "2040",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 48,
+      "occupants": 42,
+      "noiseDb": 67,
+      "outlets": 9,
+      "outletsFree": 0,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Vue sur la ville",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 28
+        },
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 26
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 48
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 39
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "LOG100",
+          "type": "Travaux pratiques",
+          "enrolled": 45
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MEC111",
+          "type": "Laboratoire",
+          "enrolled": 42
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 31
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 46
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "MAT165",
+          "type": "Examen",
+          "enrolled": 38
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "LOG210",
+          "type": "Laboratoire",
+          "enrolled": 40
+        }
+      ]
+    },
+    {
+      "id": "E-2011",
+      "buildingId": "E",
+      "floor": 2,
+      "number": "2011",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 57,
+      "occupants": 23,
+      "noiseDb": 56,
+      "outlets": 21,
+      "outletsFree": 4,
+      "reservable": true,
+      "features": [
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG121",
+          "type": "Travaux pratiques",
+          "enrolled": 57
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 31
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "PHY332",
+          "type": "Laboratoire",
+          "enrolled": 52
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 35
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 48
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 33
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "ATE100",
+          "type": "Laboratoire",
+          "enrolled": 53
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "CTN100",
+          "type": "Examen",
+          "enrolled": 55
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 43
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 44
+        }
+      ]
+    },
+    {
+      "id": "E-2012",
+      "buildingId": "E",
+      "floor": 2,
+      "number": "2012",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 7,
+      "occupants": 4,
+      "noiseDb": 51,
+      "outlets": 6,
+      "outletsFree": 4,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "E-2033",
+      "buildingId": "E",
+      "floor": 2,
+      "number": "2033",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 8,
+      "occupants": 6,
+      "noiseDb": 63,
+      "outlets": 4,
+      "outletsFree": 0,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "E-2094",
+      "buildingId": "E",
+      "floor": 2,
+      "number": "2094",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 24,
+      "occupants": 11,
+      "noiseDb": 51,
+      "outlets": 25,
+      "outletsFree": 19,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "ING150",
+          "type": "Laboratoire",
+          "enrolled": 13
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "GPA210",
+          "type": "Travaux pratiques",
+          "enrolled": 21
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "ATE100",
+          "type": "Laboratoire",
+          "enrolled": 19
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "MEC111",
+          "type": "Examen",
+          "enrolled": 23
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 14
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 13
+        }
+      ]
+    },
+    {
+      "id": "E-3070",
+      "buildingId": "E",
+      "floor": 3,
+      "number": "3070",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 34,
+      "occupants": 17,
+      "noiseDb": 59,
+      "outlets": 14,
+      "outletsFree": 5,
+      "reservable": true,
+      "features": [
+        "Climatisation",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 17
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 20
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MAT210",
+          "type": "Travaux pratiques",
+          "enrolled": 27
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG240",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 20
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG100",
+          "type": "Examen",
+          "enrolled": 27
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "ING150",
+          "type": "Travaux pratiques",
+          "enrolled": 26
+        }
+      ]
+    },
+    {
+      "id": "E-3061",
+      "buildingId": "E",
+      "floor": 3,
+      "number": "3061",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 57,
+      "occupants": 19,
+      "noiseDb": 56,
+      "outlets": 8,
+      "outletsFree": 0,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Climatisation",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "CTN100",
+          "type": "Laboratoire",
+          "enrolled": 30
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 51
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 51
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "LOG240",
+          "type": "Laboratoire",
+          "enrolled": 56
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 35
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "LOG210",
+          "type": "Cours",
+          "enrolled": 50
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG121",
+          "type": "Travaux pratiques",
+          "enrolled": 44
+        }
+      ]
+    },
+    {
+      "id": "E-3052",
+      "buildingId": "E",
+      "floor": 3,
+      "number": "3052",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 4,
+      "occupants": 3,
+      "noiseDb": 60,
+      "outlets": 9,
+      "outletsFree": 7,
+      "reservable": true,
+      "features": [
+        "Fenêtres",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "E-3083",
+      "buildingId": "E",
+      "floor": 3,
+      "number": "3083",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 9,
+      "occupants": 6,
+      "noiseDb": 60,
+      "outlets": 6,
+      "outletsFree": 2,
+      "reservable": true,
+      "features": [
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "E-3054",
+      "buildingId": "E",
+      "floor": 3,
+      "number": "3054",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 34,
+      "occupants": 28,
+      "noiseDb": 68,
+      "outlets": 34,
+      "outletsFree": 19,
+      "reservable": true,
+      "features": [
+        "Tableau blanc"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 1,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 29
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 20
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MEC111",
+          "type": "Laboratoire",
+          "enrolled": 33
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "LOG100",
+          "type": "Examen",
+          "enrolled": 30
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 20
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 24
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "LOG240",
+          "type": "Travaux pratiques",
+          "enrolled": 33
+        }
+      ]
+    },
+    {
+      "id": "F-1040",
+      "buildingId": "F",
+      "floor": 1,
+      "number": "1040",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 38,
+      "occupants": 25,
+      "noiseDb": 57,
+      "outlets": 17,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "CTN100",
+          "type": "Cours",
+          "enrolled": 34
+        },
+        {
+          "day": 2,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Laboratoire",
+          "enrolled": 19
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "PHY332",
+          "type": "Examen",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "MAT165",
+          "type": "Travaux pratiques",
+          "enrolled": 21
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "MAT165",
+          "type": "Examen",
+          "enrolled": 28
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "13:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 35
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 35
+        },
+        {
+          "day": 5,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG240",
+          "type": "Cours",
+          "enrolled": 25
+        }
+      ]
+    },
+    {
+      "id": "F-1011",
+      "buildingId": "F",
+      "floor": 1,
+      "number": "1011",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 52,
+      "occupants": 52,
+      "noiseDb": 70,
+      "outlets": 10,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc"
+      ],
+      "plan": {
+        "x": 50,
+        "y": 5,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 47
+        },
+        {
+          "day": 2,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "ING150",
+          "type": "Travaux pratiques",
+          "enrolled": 50
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 40
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "ING150",
+          "type": "Travaux pratiques",
+          "enrolled": 33
+        },
+        {
+          "day": 4,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "LOG240",
+          "type": "Examen",
+          "enrolled": 30
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 48
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 26
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "GPA210",
+          "type": "Laboratoire",
+          "enrolled": 46
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "LOG240",
+          "type": "Examen",
+          "enrolled": 45
+        }
+      ]
+    },
+    {
+      "id": "F-1012",
+      "buildingId": "F",
+      "floor": 1,
+      "number": "1012",
+      "kind": "lab",
+      "kindLabel": "Laboratoire informatique",
+      "capacityMin": 1,
+      "capacityMax": 29,
+      "occupants": 29,
+      "noiseDb": 68,
+      "outlets": 30,
+      "outletsFree": 9,
+      "reservable": false,
+      "features": [],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 16
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "GTI320",
+          "type": "Examen",
+          "enrolled": 19
+        },
+        {
+          "day": 2,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "LOG100",
+          "type": "Laboratoire",
+          "enrolled": 24
+        },
+        {
+          "day": 2,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "PHY332",
+          "type": "Travaux pratiques",
+          "enrolled": 15
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 28
+        },
+        {
+          "day": 3,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 23
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "MAT210",
+          "type": "Travaux pratiques",
+          "enrolled": 26
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ING150",
+          "type": "Examen",
+          "enrolled": 21
+        },
+        {
+          "day": 4,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "PHY332",
+          "type": "Travaux pratiques",
+          "enrolled": 19
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "ELE140",
+          "type": "Travaux pratiques",
+          "enrolled": 16
+        },
+        {
+          "day": 5,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "GTI320",
+          "type": "Examen",
+          "enrolled": 22
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "MAT210",
+          "type": "Cours",
+          "enrolled": 15
+        }
+      ]
+    },
+    {
+      "id": "F-1093",
+      "buildingId": "F",
+      "floor": 1,
+      "number": "1093",
+      "kind": "open",
+      "kindLabel": "Espace ouvert",
+      "capacityMin": 1,
+      "capacityMax": 20,
+      "occupants": 15,
+      "noiseDb": 64,
+      "outlets": 17,
+      "outletsFree": 7,
+      "reservable": false,
+      "features": [],
+      "plan": {
+        "x": 50,
+        "y": 60,
+        "w": 41,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-2060",
+      "buildingId": "F",
+      "floor": 2,
+      "number": "2060",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 40,
+      "occupants": 40,
+      "noiseDb": 72,
+      "outlets": 13,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 32
+        },
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 28
+        },
+        {
+          "day": 2,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 26
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 34
+        },
+        {
+          "day": 3,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "ING150",
+          "type": "Laboratoire",
+          "enrolled": 24
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 25
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 40
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "LOG121",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG121",
+          "type": "Examen",
+          "enrolled": 36
+        },
+        {
+          "day": 5,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 20
+        }
+      ]
+    },
+    {
+      "id": "F-2071",
+      "buildingId": "F",
+      "floor": 2,
+      "number": "2071",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 51,
+      "occupants": 37,
+      "noiseDb": 62,
+      "outlets": 18,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Fenêtres",
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "17:00",
+          "course": "LOG100",
+          "type": "Examen",
+          "enrolled": 34
+        },
+        {
+          "day": 1,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "ELE140",
+          "type": "Cours",
+          "enrolled": 45
+        },
+        {
+          "day": 2,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "LOG240",
+          "type": "Examen",
+          "enrolled": 35
+        },
+        {
+          "day": 3,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "LOG210",
+          "type": "Travaux pratiques",
+          "enrolled": 39
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "MAT165",
+          "type": "Cours",
+          "enrolled": 36
+        },
+        {
+          "day": 3,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "ING150",
+          "type": "Cours",
+          "enrolled": 46
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "MEC111",
+          "type": "Examen",
+          "enrolled": 47
+        },
+        {
+          "day": 5,
+          "start": "09:30",
+          "end": "12:00",
+          "course": "ELE140",
+          "type": "Examen",
+          "enrolled": 33
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG121",
+          "type": "Travaux pratiques",
+          "enrolled": 26
+        }
+      ]
+    },
+    {
+      "id": "F-2072",
+      "buildingId": "F",
+      "floor": 2,
+      "number": "2072",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 5,
+      "occupants": 5,
+      "noiseDb": 60,
+      "outlets": 8,
+      "outletsFree": 5,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur",
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-2013",
+      "buildingId": "F",
+      "floor": 2,
+      "number": "2013",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 8,
+      "occupants": 6,
+      "noiseDb": 61,
+      "outlets": 6,
+      "outletsFree": 2,
+      "reservable": true,
+      "features": [
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-2084",
+      "buildingId": "F",
+      "floor": 2,
+      "number": "2084",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 8,
+      "occupants": 5,
+      "noiseDb": 48,
+      "outlets": 7,
+      "outletsFree": 3,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Fenêtres",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-3070",
+      "buildingId": "F",
+      "floor": 3,
+      "number": "3070",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 37,
+      "occupants": 36,
+      "noiseDb": 69,
+      "outlets": 17,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "CTN100",
+          "type": "Travaux pratiques",
+          "enrolled": 35
+        },
+        {
+          "day": 2,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MAT210",
+          "type": "Examen",
+          "enrolled": 33
+        },
+        {
+          "day": 3,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "PHY332",
+          "type": "Cours",
+          "enrolled": 35
+        },
+        {
+          "day": 4,
+          "start": "15:30",
+          "end": "17:00",
+          "course": "LOG100",
+          "type": "Cours",
+          "enrolled": 34
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "MAT165",
+          "type": "Laboratoire",
+          "enrolled": 35
+        }
+      ]
+    },
+    {
+      "id": "F-3021",
+      "buildingId": "F",
+      "floor": 3,
+      "number": "3021",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 38,
+      "occupants": 38,
+      "noiseDb": 66,
+      "outlets": 12,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "ATE100",
+          "type": "Travaux pratiques",
+          "enrolled": 29
+        },
+        {
+          "day": 2,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "CTN100",
+          "type": "Travaux pratiques",
+          "enrolled": 21
+        },
+        {
+          "day": 3,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "ATE100",
+          "type": "Cours",
+          "enrolled": 21
+        },
+        {
+          "day": 4,
+          "start": "09:30",
+          "end": "11:00",
+          "course": "MAT165",
+          "type": "Examen",
+          "enrolled": 29
+        },
+        {
+          "day": 4,
+          "start": "18:30",
+          "end": "20:00",
+          "course": "GTI320",
+          "type": "Cours",
+          "enrolled": 32
+        },
+        {
+          "day": 5,
+          "start": "13:30",
+          "end": "16:00",
+          "course": "ATE100",
+          "type": "Examen",
+          "enrolled": 24
+        },
+        {
+          "day": 5,
+          "start": "15:30",
+          "end": "18:00",
+          "course": "GPA210",
+          "type": "Cours",
+          "enrolled": 29
+        }
+      ]
+    },
+    {
+      "id": "F-3022",
+      "buildingId": "F",
+      "floor": 3,
+      "number": "3022",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 9,
+      "occupants": 7,
+      "noiseDb": 54,
+      "outlets": 7,
+      "outletsFree": 4,
+      "reservable": true,
+      "features": [
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-3073",
+      "buildingId": "F",
+      "floor": 3,
+      "number": "3073",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 9,
+      "occupants": 7,
+      "noiseDb": 64,
+      "outlets": 7,
+      "outletsFree": 3,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-3064",
+      "buildingId": "F",
+      "floor": 3,
+      "number": "3064",
+      "kind": "classroom",
+      "kindLabel": "Salle de cours",
+      "capacityMin": 1,
+      "capacityMax": 35,
+      "occupants": 35,
+      "noiseDb": 72,
+      "outlets": 11,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Fenêtres",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": [
+        {
+          "day": 1,
+          "start": "08:30",
+          "end": "11:00",
+          "course": "ING150",
+          "type": "Laboratoire",
+          "enrolled": 32
+        },
+        {
+          "day": 1,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MEC111",
+          "type": "Cours",
+          "enrolled": 32
+        },
+        {
+          "day": 1,
+          "start": "18:30",
+          "end": "21:00",
+          "course": "CTN100",
+          "type": "Cours",
+          "enrolled": 33
+        },
+        {
+          "day": 2,
+          "start": "08:30",
+          "end": "10:00",
+          "course": "CTN100",
+          "type": "Cours",
+          "enrolled": 22
+        },
+        {
+          "day": 3,
+          "start": "10:30",
+          "end": "12:00",
+          "course": "MEC111",
+          "type": "Examen",
+          "enrolled": 31
+        },
+        {
+          "day": 4,
+          "start": "13:30",
+          "end": "15:00",
+          "course": "GTI320",
+          "type": "Travaux pratiques",
+          "enrolled": 24
+        },
+        {
+          "day": 5,
+          "start": "14:30",
+          "end": "16:00",
+          "course": "MAT165",
+          "type": "Laboratoire",
+          "enrolled": 25
+        }
+      ]
+    },
+    {
+      "id": "F-4020",
+      "buildingId": "F",
+      "floor": 4,
+      "number": "4020",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 4,
+      "occupants": 4,
+      "noiseDb": 61,
+      "outlets": 10,
+      "outletsFree": 7,
+      "reservable": false,
+      "features": [
+        "Fenêtres",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-4051",
+      "buildingId": "F",
+      "floor": 4,
+      "number": "4051",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 4,
+      "occupants": 4,
+      "noiseDb": 57,
+      "outlets": 9,
+      "outletsFree": 6,
+      "reservable": false,
+      "features": [
+        "Écran / projecteur",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-4012",
+      "buildingId": "F",
+      "floor": 4,
+      "number": "4012",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 7,
+      "occupants": 4,
+      "noiseDb": 53,
+      "outlets": 9,
+      "outletsFree": 7,
+      "reservable": false,
+      "features": [
+        "Fenêtres",
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-4023",
+      "buildingId": "F",
+      "floor": 4,
+      "number": "4023",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 11,
+      "occupants": 9,
+      "noiseDb": 57,
+      "outlets": 7,
+      "outletsFree": 1,
+      "reservable": false,
+      "features": [
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "F-4014",
+      "buildingId": "F",
+      "floor": 4,
+      "number": "4014",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 5,
+      "occupants": 5,
+      "noiseDb": 60,
+      "outlets": 5,
+      "outletsFree": 2,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Vue sur la ville",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-101",
+      "buildingId": "BIB",
+      "floor": 1,
+      "number": "101",
+      "kind": "open",
+      "kindLabel": "Espace ouvert",
+      "capacityMin": 1,
+      "capacityMax": 31,
+      "occupants": 23,
+      "noiseDb": 52,
+      "outlets": 16,
+      "outletsFree": 6,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-102",
+      "buildingId": "BIB",
+      "floor": 1,
+      "number": "102",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 10,
+      "occupants": 6,
+      "noiseDb": 52,
+      "outlets": 4,
+      "outletsFree": 0,
+      "reservable": true,
+      "features": [
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-103",
+      "buildingId": "BIB",
+      "floor": 1,
+      "number": "103",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 6,
+      "occupants": 5,
+      "noiseDb": 58,
+      "outlets": 5,
+      "outletsFree": 3,
+      "reservable": true,
+      "features": [],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-104",
+      "buildingId": "BIB",
+      "floor": 1,
+      "number": "104",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 8,
+      "occupants": 5,
+      "noiseDb": 53,
+      "outlets": 4,
+      "outletsFree": 0,
+      "reservable": true,
+      "features": [
+        "Fenêtres"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-105",
+      "buildingId": "BIB",
+      "floor": 1,
+      "number": "105",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 9,
+      "occupants": 8,
+      "noiseDb": 54,
+      "outlets": 7,
+      "outletsFree": 3,
+      "reservable": true,
+      "features": [
+        "Écran / projecteur",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-106",
+      "buildingId": "BIB",
+      "floor": 1,
+      "number": "106",
+      "kind": "open",
+      "kindLabel": "Espace ouvert",
+      "capacityMin": 1,
+      "capacityMax": 25,
+      "occupants": 25,
+      "noiseDb": 63,
+      "outlets": 13,
+      "outletsFree": 2,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur",
+        "Fenêtres",
+        "Vue sur la ville"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-201",
+      "buildingId": "BIB",
+      "floor": 2,
+      "number": "201",
+      "kind": "open",
+      "kindLabel": "Espace ouvert",
+      "capacityMin": 1,
+      "capacityMax": 28,
+      "occupants": 28,
+      "noiseDb": 60,
+      "outlets": 10,
+      "outletsFree": 0,
+      "reservable": false,
+      "features": [
+        "Tableau blanc",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-202",
+      "buildingId": "BIB",
+      "floor": 2,
+      "number": "202",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 10,
+      "occupants": 10,
+      "noiseDb": 61,
+      "outlets": 8,
+      "outletsFree": 3,
+      "reservable": true,
+      "features": [
+        "Tableau blanc"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-203",
+      "buildingId": "BIB",
+      "floor": 2,
+      "number": "203",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 7,
+      "occupants": 5,
+      "noiseDb": 51,
+      "outlets": 6,
+      "outletsFree": 2,
+      "reservable": true,
+      "features": [
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 5,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-204",
+      "buildingId": "BIB",
+      "floor": 2,
+      "number": "204",
+      "kind": "team",
+      "kindLabel": "Salle de travail d'équipe",
+      "capacityMin": 3,
+      "capacityMax": 8,
+      "occupants": 5,
+      "noiseDb": 49,
+      "outlets": 4,
+      "outletsFree": 2,
+      "reservable": true,
+      "features": [
+        "Tableau blanc",
+        "Écran / projecteur",
+        "Fenêtres",
+        "Climatisation"
+      ],
+      "plan": {
+        "x": 5,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-205",
+      "buildingId": "BIB",
+      "floor": 2,
+      "number": "205",
+      "kind": "study",
+      "kindLabel": "Salle d'étude",
+      "capacityMin": 1,
+      "capacityMax": 4,
+      "occupants": 2,
+      "noiseDb": 50,
+      "outlets": 10,
+      "outletsFree": 9,
+      "reservable": true,
+      "features": [
+        "Fenêtres",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 35,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    },
+    {
+      "id": "BIB-206",
+      "buildingId": "BIB",
+      "floor": 2,
+      "number": "206",
+      "kind": "open",
+      "kindLabel": "Espace ouvert",
+      "capacityMin": 1,
+      "capacityMax": 29,
+      "occupants": 20,
+      "noiseDb": 56,
+      "outlets": 19,
+      "outletsFree": 4,
+      "reservable": false,
+      "features": [
+        "Vue sur la ville",
+        "Accès fauteuil roulant"
+      ],
+      "plan": {
+        "x": 65,
+        "y": 60,
+        "w": 26,
+        "h": 35
+      },
+      "schedule": []
+    }
+  ],
+  "alerts": [
+    {
+      "id": "AL-1",
+      "severity": "critical",
+      "title": "Exercice d'évacuation",
+      "message": "Exercice d'incendie au pavillon D entre 13 h 00 et 13 h 30. Les salles du pavillon D ne sont pas disponibles pendant l'exercice.",
+      "buildingId": "D",
+      "floor": null,
+      "start": "13:00",
+      "end": "13:30"
+    },
+    {
+      "id": "AL-2",
+      "severity": "warning",
+      "title": "Manifestation étudiante",
+      "message": "Rassemblement devant l'entrée rue Notre-Dame. Utilisez l'entrée rue Peel pour le pavillon B.",
+      "buildingId": "B",
+      "floor": null,
+      "start": "11:00",
+      "end": "15:00"
+    },
+    {
+      "id": "AL-3",
+      "severity": "info",
+      "title": "Étage fermé pour travaux",
+      "message": "Le 3e étage du pavillon E est fermé pour l'entretien des luminaires jusqu'à 17 h 00.",
+      "buildingId": "E",
+      "floor": 3,
+      "start": "07:00",
+      "end": "17:00"
+    }
+  ]
+}

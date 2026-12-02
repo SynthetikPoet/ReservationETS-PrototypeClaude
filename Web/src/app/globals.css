@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/*
+ * Responsibility: design tokens and the few global rules of the app.
+ * Status colors follow Index Santé (green / yellow / red); each is paired with a shape and a label
+ * in the components, so color is never the only signal.
+ */
+@theme {
+    --color-paper: #f2f4f3;
+    --color-surface: #ffffff;
+    --color-ink: #1d2b36;
+    --color-muted: #56656f;
+    --color-line: #d5dcda;
+    --color-action: #1f4fa3;
+    --color-action-strong: #163b7c;
+    --color-action-soft: #e3ebf8;
+
+    --color-calm: #1b7a4b;
+    --color-calm-soft: #dcf1e4;
+    --color-moderate: #8c5d00;
+    --color-moderate-mark: #d99a1a;
+    --color-moderate-soft: #fbefd2;
+    --color-full: #b8322a;
+    --color-full-soft: #f8e0dc;
+    --color-closed: #6b7780;
+    --color-closed-soft: #e7eaeb;
+
+    --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-feature-settings: "tnum" 1;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+/* the floor plan's hatch pattern for rooms closed by an alert */
+.hatch {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent 0 6px,
+        color-mix(in srgb, var(--color-moderate-mark) 35%, transparent) 6px 9px
+    );
+}
+
+@keyframes route-dash {
+    to {
+        stroke-dashoffset: -24;
+    }
+}
+
+.route-line {
+    stroke-dasharray: 6 6;
+    animation: route-dash 1.2s linear infinite;
+}
+
+@keyframes live-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+.live-dot {
+    animation: live-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .route-line,
+    .live-dot {
+        animation: none;
+    }
+}

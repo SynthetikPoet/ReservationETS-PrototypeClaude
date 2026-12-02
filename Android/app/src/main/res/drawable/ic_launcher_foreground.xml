@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Three crowding bars (green, yellow, red) above a door: "where is there room?" -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,74 L38,46 Q38,42 42,42 L66,42 Q70,42 70,46 L70,74 Z" />
+    <path
+        android:fillColor="#00658F"
+        android:pathData="M60,58 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+    <path
+        android:fillColor="#6FDB8A"
+        android:pathData="M40,36 L46,36 L46,32 L40,32 Z" />
+    <path
+        android:fillColor="#F2C94C"
+        android:pathData="M51,36 L57,36 L57,28 L51,28 Z" />
+    <path
+        android:fillColor="#FF8A80"
+        android:pathData="M62,36 L68,36 L68,24 L62,24 Z" />
+</vector>

@@ -1,0 +1,37 @@
+{
+    "name": "reservation-ets-web",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "sync-data": "node scripts/sync-data.mjs",
+        "predev": "npm run sync-data",
+        "dev": "next dev",
+        "prebuild": "npm run sync-data",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "pretest": "npm run sync-data",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "lucide-react": "^1.85.0",
+        "next": "16.4.6",
+        "react": "19.3.0",
+        "react-dom": "19.3.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/turbopack": "4.3.3",
+        "@types/node": "^22.20.7",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "eslint": "^9",
+        "eslint-config-next": "16.4.6",
+        "prettier": "^3.10.1",
+        "tailwindcss": "4.3.3",
+        "typescript": "^5",
+        "vitest": "^5.1.2"
+    }
+}
